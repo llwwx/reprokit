@@ -1,0 +1,149 @@
+"""Machine-readable evaluation output contract (``eval.json``)."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+REQUIRED_EVAL_FIELDS: tuple[str, ...] = (
+    "experiment",
+    "split",
+    "metrics",
+    "seed",
+    "config_path",
+    "git_commit",
+    "timestamp_utc",
+)
+
+
+def get_git_commit(repo_dir: str | Path | None = None) -> str:
+    """Return short git commit hash with ``-dirty`` suffix if uncommitted changes exist.
+
+    Returns ``"unknown"`` when git is unavailable or the directory is not a git repo.
+    """
+    if shutil.which("git") is None:
+        return "unknown"
+
+    cwd = str(Path(repo_dir).resolve()) if repo_dir is not None else None
+    try:
+        rev = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=5,
+        )
+        if rev.returncode != 0:
+            return "unknown"
+        commit = rev.stdout.strip()
+        if not commit:
+            return "unknown"
+
+        status = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=5,
+        )
+        if status.returncode == 0 and status.stdout.strip():
+            return f"{commit}-dirty"
+        return commit
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
+def build_eval_record(
+    *,
+    experiment: str,
+    split: str,
+    metrics: dict[str, Any],
+    seed: int,
+    config_path: str | Path,
+    git_commit: str | None = None,
+    timestamp_utc: str | None = None,
+    extra: dict[str, Any] | None = None,
+    repo_dir: str | Path | None = None,
+) -> dict[str, Any]:
+    """Construct a standardized ``eval.json`` dictionary."""
+    if not isinstance(metrics, dict):
+        raise ValueError("metrics must be a dictionary.")
+
+    record: dict[str, Any] = {
+        "experiment": str(experiment),
+        "split": str(split),
+        "metrics": dict(metrics),
+        "seed": int(seed),
+        "config_path": str(config_path),
+        "git_commit": git_commit if git_commit is not None else get_git_commit(repo_dir),
+        "timestamp_utc": (
+            timestamp_utc
+            if timestamp_utc is not None
+            else datetime.now(timezone.utc).isoformat()
+        ),
+    }
+    if extra:
+        for key, value in extra.items():
+            if key not in record:
+                record[key] = value
+    return record
+
+
+def validate_eval_record(record: dict[str, Any]) -> None:
+    """Validate that ``record`` contains all required ``eval.json`` contract fields."""
+    missing = [field for field in REQUIRED_EVAL_FIELDS if field not in record]
+    if missing:
+        raise ValueError(f"eval.json record missing required fields: {', '.join(missing)}")
+    if not isinstance(record["metrics"], dict):
+        raise ValueError("eval.json 'metrics' field must be a JSON object.")
+
+
+def write_eval_json(
+    output_path: str | Path,
+    *,
+    experiment: str,
+    split: str,
+    metrics: dict[str, Any],
+    seed: int,
+    config_path: str | Path,
+    git_commit: str | None = None,
+    timestamp_utc: str | None = None,
+    extra: dict[str, Any] | None = None,
+    repo_dir: str | Path | None = None,
+) -> Path:
+    """Write a validated machine-readable ``eval.json`` file and return its path."""
+    record = build_eval_record(
+        experiment=experiment,
+        split=split,
+        metrics=metrics,
+        seed=seed,
+        config_path=config_path,
+        git_commit=git_commit,
+        timestamp_utc=timestamp_utc,
+        extra=extra,
+        repo_dir=repo_dir,
+    )
+    validate_eval_record(record)
+
+    dest = Path(output_path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("w", encoding="utf-8") as fh:
+        json.dump(record, fh, indent=2, sort_keys=True)
+    return dest
+
+
+def read_eval_json(path: str | Path) -> dict[str, Any]:
+    """Read and validate an ``eval.json`` file."""
+    src = Path(path)
+    with src.open("r", encoding="utf-8") as fh:
+        data = json.load(fh)
+    if not isinstance(data, dict):
+        raise ValueError(f"Expected JSON object in '{src}'.")
+    validate_eval_record(data)
+    return data

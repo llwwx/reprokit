@@ -1,0 +1,56 @@
+"""Tests for DL seed and checkpoint utilities."""
+
+from __future__ import annotations
+
+import json
+import random
+from pathlib import Path
+
+from {{ package_name }}.checkpoint import get_git_commit, load_checkpoint, save_checkpoint
+from {{ package_name }}.seed import set_seed
+
+
+def test_set_seed_reproducible_python_rng() -> None:
+    status = set_seed(123)
+    first = [random.random() for _ in range(5)]
+    set_seed(123)
+    second = [random.random() for _ in range(5)]
+    assert status["python"] is True
+    assert first == second
+
+
+def test_save_and_load_json_checkpoint_and_meta(tmp_path: Path) -> None:
+    ckpt_target = tmp_path / "checkpoints" / "epoch_001.json"
+    ckpt_path, meta_path = save_checkpoint(
+        ckpt_target,
+        model={"weights": [0.1, 0.2, 0.3]},
+        optimizer={"lr": 0.001},
+        epoch=1,
+        metrics={"accuracy": 0.91},
+        config={"experiment": "unit-test"},
+        seed=42,
+        git_commit="abc1234",
+        use_torch=False,
+    )
+
+    assert ckpt_path.is_file()
+    assert meta_path.is_file()
+    assert meta_path.name == "epoch_001.meta.json"
+
+    loaded = load_checkpoint(ckpt_path)
+    assert loaded["epoch"] == 1
+    assert loaded["metrics"]["accuracy"] == 0.91
+    assert loaded["seed"] == 42
+    assert loaded["git_commit"] == "abc1234"
+
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    assert meta["epoch"] == 1
+    assert meta["metrics"] == {"accuracy": 0.91}
+    assert meta["config"] == {"experiment": "unit-test"}
+    assert meta["seed"] == 42
+    assert meta["git_commit"] == "abc1234"
+    assert meta["format"] == "json"
+
+
+def test_get_git_commit_non_git_dir_returns_unknown(tmp_path: Path) -> None:
+    assert get_git_commit(tmp_path) == "unknown"

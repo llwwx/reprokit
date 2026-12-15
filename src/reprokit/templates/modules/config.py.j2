@@ -1,0 +1,104 @@
+"""Minimal YAML configuration loader with recursive merge and dot-key CLI overrides."""
+
+from __future__ import annotations
+
+from copy import deepcopy
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+
+def deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+    """Return a new dict formed by recursively merging ``override`` onto ``base``."""
+    merged: dict[str, Any] = deepcopy(base)
+    for key, value in override.items():
+        if (
+            key in merged
+            and isinstance(merged[key], dict)
+            and isinstance(value, dict)
+        ):
+            merged[key] = deep_merge(merged[key], value)
+        else:
+            merged[key] = deepcopy(value)
+    return merged
+
+
+def parse_override(expr: str) -> tuple[list[str], Any]:
+    """Parse a single ``a.b=value`` CLI override using ``yaml.safe_load``."""
+    if "=" not in expr:
+        raise ValueError(f"Invalid override {expr!r}: expected 'key.path=value'.")
+    raw_key, raw_value = expr.split("=", 1)
+    keys = [part.strip() for part in raw_key.split(".")]
+    if not keys or any(not part for part in keys):
+        raise ValueError(f"Invalid override key in {expr!r}.")
+    value = yaml.safe_load(raw_value)
+    return keys, value
+
+
+def apply_overrides(
+    config: dict[str, Any],
+    overrides: list[str] | None = None,
+) -> dict[str, Any]:
+    """Return a copy of ``config`` with dot-separated CLI overrides applied."""
+    updated = deepcopy(config)
+    if not overrides:
+        return updated
+
+    for expr in overrides:
+        keys, value = parse_override(expr)
+        cursor: dict[str, Any] = updated
+        for key in keys[:-1]:
+            existing = cursor.get(key)
+            if not isinstance(existing, dict):
+                existing = {}
+                cursor[key] = existing
+            cursor = existing
+        cursor[keys[-1]] = value
+    return updated
+
+
+def _load_yaml_mapping(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        raise FileNotFoundError(f"Config file not found: {path}")
+    with path.open("r", encoding="utf-8") as fh:
+        loaded = yaml.safe_load(fh)
+    if loaded is None:
+        return {}
+    if not isinstance(loaded, dict):
+        raise ValueError(f"Config file '{path}' must contain a YAML mapping at top level.")
+    return loaded
+
+
+def _load_recursive(path: Path, visited: set[Path]) -> dict[str, Any]:
+    resolved = path.resolve()
+    if resolved in visited:
+        raise ValueError(f"Circular config 'defaults' reference detected at '{resolved}'.")
+    visited.add(resolved)
+
+    raw = _load_yaml_mapping(resolved)
+    defaults = raw.pop("defaults", None)
+
+    merged: dict[str, Any] = {}
+    if defaults is not None:
+        if not isinstance(defaults, list) or not all(isinstance(p, str) for p in defaults):
+            raise ValueError(
+                f"Config 'defaults' in '{resolved}' must be a list of relative file paths."
+            )
+        for rel_path in defaults:
+            child_path = (resolved.parent / rel_path).resolve()
+            child_cfg = _load_recursive(child_path, visited)
+            merged = deep_merge(merged, child_cfg)
+
+    merged = deep_merge(merged, raw)
+    visited.remove(resolved)
+    return merged
+
+
+def load_config(
+    config_path: str | Path,
+    overrides: list[str] | None = None,
+) -> dict[str, Any]:
+    """Load a YAML config (resolving any ``defaults`` layers) and apply ``--set`` overrides."""
+    config = _load_recursive(Path(config_path), visited=set())
+    return apply_overrides(config, overrides)

@@ -1,0 +1,52 @@
+"""Structured console and optional file logging utilities."""
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+
+DEFAULT_FORMAT = "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+DEFAULT_DATEFMT = "%Y-%m-%d %H:%M:%S"
+
+
+def _resolve_level(level: str | int) -> int:
+    if isinstance(level, int):
+        return level
+    resolved = logging.getLevelName(level.upper())
+    if not isinstance(resolved, int):
+        raise ValueError(f"Invalid logging level: {level!r}")
+    return resolved
+
+
+def setup_logger(
+    name: str = "{{ package_name }}",
+    level: str | int = "INFO",
+    log_file: str | Path | None = None,
+) -> logging.Logger:
+    """Create or reconfigure a logger with console and optional file handlers."""
+    logger = logging.getLogger(name)
+    numeric_level = _resolve_level(level)
+    logger.setLevel(numeric_level)
+    logger.propagate = False
+
+    # Close and clear existing handlers to avoid duplicate lines across calls.
+    for handler in list(logger.handlers):
+        logger.removeHandler(handler)
+        handler.close()
+
+    formatter = logging.Formatter(fmt=DEFAULT_FORMAT, datefmt=DEFAULT_DATEFMT)
+
+    stream_handler = logging.StreamHandler()
+    stream_handler.setLevel(numeric_level)
+    stream_handler.setFormatter(formatter)
+    logger.addHandler(stream_handler)
+
+    if log_file is not None:
+        log_path = Path(log_file)
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        file_handler = logging.FileHandler(log_path, encoding="utf-8")
+        file_handler.setLevel(numeric_level)
+        file_handler.setFormatter(formatter)
+        logger.addHandler(file_handler)
+
+    return logger

@@ -1,0 +1,31 @@
+# Data Directory (`data/`)
+
+> **Do not commit raw datasets or large binary files to git.** All files under `data/` except this `README.md` are ignored by `.gitignore`.
+
+## Expected Directory Layout
+
+Point scripts to your dataset root via the `DATA_DIR` environment variable:
+
+```bash
+export DATA_DIR=/path/to/datasets
+```
+
+Expected layout under `${DATA_DIR}`:
+
+```text
+${DATA_DIR}/
+└── <dataset_name>/
+    ├── train/
+    ├── val/
+    └── test/
+```
+
+## Download & Preprocessing
+
+1. Document official download links and version identifiers here.
+2. Provide deterministic preprocessing commands (if any) and expected file counts/checksums.
+
+## Dataset Licensing & Redistribution Checklist
+
+- [ ] Verify whether each third-party dataset license permits redistribution of raw files, splits, or derived features.
+- [ ] Link to the upstream dataset license and citation rather than mirroring restricted data in this repository.

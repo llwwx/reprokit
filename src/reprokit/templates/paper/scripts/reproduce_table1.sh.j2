@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Paper Mapping: Reproduces Table 1 (Main Benchmark) in "{{ paper_title }}"
+# Required Data: ${DATA_DIR:-./data} (see data/README.md)
+# Output Path:   ${OUTPUT_DIR:-./outputs}/table1/eval.json
+# Usage:         DATA_DIR=/path/to/data bash scripts/reproduce_table1.sh
+
+set -euo pipefail
+
+PYTHON_BIN="${PYTHON_BIN:-python}"
+DATA_DIR="${DATA_DIR:-./data}"
+OUTPUT_DIR="${OUTPUT_DIR:-./outputs}/table1"
+{% if use_config %}
+CONFIG_PATH="${CONFIG_PATH:-configs/experiments/table1_main.yaml}"
+
+"${PYTHON_BIN}" -m {{ package_name }}.main \
+  --mode train \
+  --config "${CONFIG_PATH}" \
+  --data-dir "${DATA_DIR}" \
+  --output-dir "${OUTPUT_DIR}"
+
+"${PYTHON_BIN}" -m {{ package_name }}.main \
+  --mode eval \
+  --config "${CONFIG_PATH}" \
+  --data-dir "${DATA_DIR}" \
+  --output-dir "${OUTPUT_DIR}"
+{% else %}
+
+"${PYTHON_BIN}" -m {{ package_name }}.main \
+  --mode train \
+  --data-dir "${DATA_DIR}" \
+  --output-dir "${OUTPUT_DIR}"
+
+"${PYTHON_BIN}" -m {{ package_name }}.main \
+  --mode eval \
+  --data-dir "${DATA_DIR}" \
+  --output-dir "${OUTPUT_DIR}"
+{% endif %}

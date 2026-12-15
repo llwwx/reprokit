@@ -1,0 +1,162 @@
+"""Standardized checkpoint saving/loading with human-readable ``.meta.json`` sidecar.
+
+In pure-Python mode (without PyTorch), checkpoints are serialized as JSON (never pickle).
+When PyTorch is installed and a ``.pt``/``.pth``/``.ckpt`` path (or ``use_torch=True``) is
+requested, ``torch.save`` is used alongside a human-readable ``.meta.json`` file.
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+TORCH_SUFFIXES = {".pt", ".pth", ".ckpt"}
+
+
+def get_git_commit(repo_dir: str | Path | None = None) -> str:
+    """Return short git commit hash with ``-dirty`` suffix if uncommitted changes exist.
+
+    Returns ``"unknown"`` when git is unavailable or the directory is not a git repo.
+    """
+    if shutil.which("git") is None:
+        return "unknown"
+
+    cwd = str(Path(repo_dir).resolve()) if repo_dir is not None else None
+    try:
+        rev = subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=5,
+        )
+        if rev.returncode != 0:
+            return "unknown"
+        commit = rev.stdout.strip()
+        if not commit:
+            return "unknown"
+
+        status = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=5,
+        )
+        if status.returncode == 0 and status.stdout.strip():
+            return f"{commit}-dirty"
+        return commit
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
+def _meta_path_for(checkpoint_path: Path) -> Path:
+    return checkpoint_path.with_suffix(".meta.json")
+
+
+def save_checkpoint(
+    path: str | Path,
+    *,
+    model: Any,
+    optimizer: Any,
+    epoch: int,
+    metrics: dict[str, Any],
+    config: dict[str, Any],
+    seed: int,
+    git_commit: str | None = None,
+    use_torch: bool | None = None,
+    repo_dir: str | Path | None = None,
+) -> tuple[Path, Path]:
+    """Save checkpoint payload and companion ``.meta.json``.
+
+    Returns ``(checkpoint_path, meta_path)``.
+    """
+    ckpt_path = Path(path)
+    ckpt_path.parent.mkdir(parents=True, exist_ok=True)
+    resolved_commit = git_commit if git_commit is not None else get_git_commit(repo_dir)
+    timestamp_utc = datetime.now(timezone.utc).isoformat()
+
+    payload: dict[str, Any] = {
+        "model": model,
+        "optimizer": optimizer,
+        "epoch": epoch,
+        "metrics": metrics,
+        "config": config,
+        "seed": seed,
+        "git_commit": resolved_commit,
+    }
+
+    want_torch = (
+        use_torch
+        if use_torch is not None
+        else ckpt_path.suffix.lower() in TORCH_SUFFIXES
+    )
+    saved_format = "json"
+
+    if want_torch:
+        try:
+            import torch  # type: ignore[import-not-found]
+        except ImportError as exc:
+            if use_torch is True:
+                raise RuntimeError(
+                    "PyTorch is not installed, but use_torch=True was requested."
+                ) from exc
+            torch = None
+
+        if torch is not None:
+            torch.save(payload, ckpt_path)
+            saved_format = "torch"
+
+    if saved_format == "json":
+        with ckpt_path.open("w", encoding="utf-8") as fh:
+            json.dump(payload, fh, indent=2, sort_keys=True)
+
+    meta_path = _meta_path_for(ckpt_path)
+    metadata: dict[str, Any] = {
+        "epoch": epoch,
+        "metrics": metrics,
+        "config": config,
+        "seed": seed,
+        "git_commit": resolved_commit,
+        "timestamp_utc": timestamp_utc,
+        "format": saved_format,
+        "checkpoint_file": ckpt_path.name,
+    }
+    with meta_path.open("w", encoding="utf-8") as fh:
+        json.dump(metadata, fh, indent=2, sort_keys=True)
+
+    return ckpt_path, meta_path
+
+
+def load_checkpoint(path: str | Path) -> dict[str, Any]:
+    """Load a checkpoint saved by :func:`save_checkpoint`."""
+    ckpt_path = Path(path)
+    if not ckpt_path.is_file():
+        raise FileNotFoundError(f"Checkpoint file not found: {ckpt_path}")
+
+    meta_path = _meta_path_for(ckpt_path)
+    saved_format = "json"
+    if meta_path.is_file():
+        with meta_path.open("r", encoding="utf-8") as fh:
+            meta = json.load(fh)
+            saved_format = str(meta.get("format", "json"))
+
+    if saved_format == "torch":
+        import torch  # type: ignore[import-not-found]
+
+        loaded = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+        if not isinstance(loaded, dict):
+            raise ValueError(f"Unexpected checkpoint payload type in '{ckpt_path}'.")
+        return loaded
+
+    with ckpt_path.open("r", encoding="utf-8") as fh:
+        loaded = json.load(fh)
+    if not isinstance(loaded, dict):
+        raise ValueError(f"Unexpected JSON checkpoint payload in '{ckpt_path}'.")
+    return loaded

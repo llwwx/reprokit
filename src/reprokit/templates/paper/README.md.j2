@@ -1,0 +1,173 @@
+# {{ paper_title }}
+
+> **{{ venue }}**
+>
+> [Paper (TBD)](#) | [Project Page (TBD)](#) | [Demo (TBD)](#) | [Checkpoints](checkpoints/README.md) | [Data](data/README.md) | [Reproducibility Guide](REPRODUCE.md)
+
+## Problem Statement
+
+{{ description }}
+
+<!-- Teaser figure placeholder: place teaser image in assets/teaser.png -->
+<!-- ![Teaser](assets/teaser.png) -->
+
+## News
+
+- **[{{ year }}]** Initial reproducible code repository scaffolded for `{{ project_name }}`.
+- **[TBD]** Update BibTeX and release pretrained checkpoints upon paper acceptance.
+
+## Highlights
+
+- Clear separation of responsibilities: `configs/` defines experiments, `scripts/` provides one-command entrypoints, and `src/{{ package_name }}/` contains maintainable library code.
+- Machine-readable evaluation outputs (`outputs/eval.json`) with fixed schema (`experiment`, `split`, `metrics`, `seed`, `config_path`, `git_commit`, `timestamp_utc`).
+- No large datasets, checkpoints, or logs committed to git.
+
+## Installation
+
+**Tested environment (replace with your exact versions before release):**
+- Python `>={{ python_version }}`
+- OS: Linux / Windows / macOS
+- Accelerator: CPU / CUDA (document exact driver & PyTorch/CUDA versions in [`REPRODUCE.md`](REPRODUCE.md))
+
+```bash
+pip install -e ".[dev]"
+```
+
+## Data Preparation
+
+See [`data/README.md`](data/README.md) for the expected directory tree and download instructions.
+Scripts read the dataset root from the `DATA_DIR` environment variable instead of hardcoded absolute paths:
+
+```bash
+export DATA_DIR=/path/to/datasets
+```
+
+## Quick Start
+
+Run a quick evaluation smoke test (writes `outputs/eval.json`):
+
+```bash
+{% if use_config %}
+python -m {{ package_name }}.main --mode eval --config configs/experiments/table1_main.yaml --output-dir outputs
+{% else %}
+python -m {{ package_name }}.main --mode eval --output-dir outputs
+{% endif %}
+```
+
+## Training
+
+```bash
+bash scripts/train.sh
+# Or directly (cross-platform, including Windows):
+{% if use_config %}
+python -m {{ package_name }}.main --mode train --config configs/experiments/table1_main.yaml --output-dir outputs
+{% else %}
+python -m {{ package_name }}.main --mode train --output-dir outputs
+{% endif %}
+```
+
+## Evaluation
+
+```bash
+bash scripts/eval.sh
+# Or directly (cross-platform, including Windows):
+{% if use_config %}
+python -m {{ package_name }}.main --mode eval --config configs/experiments/table1_main.yaml --output-dir outputs
+{% else %}
+python -m {{ package_name }}.main --mode eval --output-dir outputs
+{% endif %}
+```
+
+## Reproducing Paper Results
+
+Detailed hardware, environment versions, expected intervals, and troubleshooting steps are documented in [`REPRODUCE.md`](REPRODUCE.md).
+
+| Paper Table | Config | Script | Expected Result (Tolerance) | Checkpoint |
+| :--- | :--- | :--- | :--- | :--- |
+| Table 1 (Main) | {% if use_config %}`configs/experiments/table1_main.yaml`{% else %}`default` (CLI args){% endif %} | `scripts/reproduce_table1.sh` | Metric TBD (±0.3) | [TBD (replace before release)](checkpoints/README.md) |
+
+> **Reproducibility boundary:** Deep learning results are generally not bit-for-bit identical across different hardware, drivers, or framework versions. The goal is reproducible conclusions within documented tolerances.
+
+## Model Zoo
+
+| Model | Dataset | Metric | Checkpoint URL | SHA256 | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `{{ project_slug }}-base` | TBD | TBD | TBD (replace with real release URL) | TBD | v0.1 |
+
+## Repository Structure
+
+```text
+{{ project_slug }}/
+├── README.md
+├── REPRODUCE.md
+├── MODEL_CARD.md
+├── CITATION.cff
+├── LICENSE
+├── pyproject.toml
+├── .github/ISSUE_TEMPLATE/
+{% if use_config %}
+├── configs/
+│   ├── default.yaml
+│   ├── model/default.yaml
+│   ├── data/default.yaml
+│   ├── train/default.yaml
+│   └── experiments/table1_main.yaml
+{% endif %}
+├── scripts/
+│   ├── train.sh
+│   ├── eval.sh
+│   └── reproduce_table1.sh
+├── data/README.md              # Dataset layout & licensing notes (no raw data committed)
+├── checkpoints/README.md       # Checkpoint version & download links (no weights committed)
+├── outputs/                    # Run outputs & eval.json (gitignored)
+├── docs/
+├── assets/
+├── src/{{ package_name }}/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── eval_io.py
+{% if use_config %}
+│   ├── config.py
+{% endif %}
+{% if use_logging %}
+│   ├── logger.py
+{% endif %}
+{% if use_dl %}
+│   ├── seed.py
+│   └── checkpoint.py
+{% endif %}
+{% if use_tests %}
+└── tests/
+{% endif %}
+```
+
+## Pre-Release Verification Checklist (Manual Review Required)
+
+Before making this repository public, verify these four mandatory items:
+
+- [ ] **Institutional license check**: Confirm with your advisor, co-authors, and/or university IP office that the selected license (`{{ license_id }}`) is approved.
+- [ ] **Real checkpoint links**: Replace all `TBD` weight URLs with versioned release links and SHA256 checksums in `README.md` and `checkpoints/README.md`.
+- [ ] **Update BibTeX / CITATION.cff**: Update venue, pages, DOI/arXiv ID, and author list once the paper is accepted.
+- [ ] **Dataset redistribution rights**: Verify third-party dataset licenses allow your documented download/preprocessing instructions and never redistribute restricted raw data.
+
+## Citation
+
+If you find this repository helpful, please cite (update after acceptance):
+
+```bibtex
+@misc{{ '{' }}{{ package_name }}{{ year }},
+  title        = {{ '{' }}{{ paper_title }}{{ '}' }},
+  author       = {{ '{' }}{{ author_name }}{{ '}' }},
+  year         = {{ '{' }}{{ year }}{{ '}' }},
+  howpublished = {{ '{' }}{{ venue }}{{ '}' }},
+  url          = {{ '{' }}{{ repo_url }}{{ '}' }}
+}
+```
+
+## License
+
+{% if is_license_tbd %}
+License is currently **TBD** — confirm with your advisor/institution before public release. See [`LICENSE`](LICENSE).
+{% else %}
+Released under the **{{ license_id }}** license. See [`LICENSE`](LICENSE) for details.
+{% endif %}

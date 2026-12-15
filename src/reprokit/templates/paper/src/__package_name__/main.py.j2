@@ -1,0 +1,182 @@
+"""Research workflow CLI entry point for {{ project_name }}."""
+
+from __future__ import annotations
+
+import argparse
+import os
+from pathlib import Path
+from typing import Any, Sequence
+
+from {{ package_name }}.eval_io import write_eval_json
+{% if use_config %}
+from {{ package_name }}.config import apply_overrides, load_config
+{% endif %}
+{% if use_logging %}
+from {{ package_name }}.logger import setup_logger
+{% endif %}
+{% if use_dl %}
+from {{ package_name }}.checkpoint import save_checkpoint
+from {{ package_name }}.seed import set_seed
+{% endif %}
+
+DEFAULT_CONFIG: dict[str, Any] = {
+    "experiment": "table1_main",
+    "seed": 42,
+    "log_level": "INFO",
+    "split": "val",
+    "train": {
+        "epochs": 5,
+        "learning_rate": 0.001,
+    },
+}
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="python -m {{ package_name }}.main",
+        description="{{ description | replace('"', '\\"') }}",
+    )
+    parser.add_argument(
+        "--mode",
+        choices=("train", "eval"),
+        default="eval",
+        help="Execution mode: train or eval (default: eval).",
+    )
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=Path(os.environ.get("DATA_DIR", "data")),
+        help="Dataset root directory (defaults to $DATA_DIR or ./data).",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path(os.environ.get("OUTPUT_DIR", "outputs")),
+        help="Output directory for logs, checkpoints, and eval.json.",
+    )
+    parser.add_argument(
+        "--split",
+        type=str,
+        default=None,
+        help="Evaluation split name (overrides config split).",
+    )
+{% if use_config %}
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=None,
+        help="Path to YAML config file (defaults to configs/experiments/table1_main.yaml if present).",
+    )
+    parser.add_argument(
+        "--set",
+        dest="overrides",
+        action="append",
+        default=[],
+        metavar="KEY=VALUE",
+        help="Override config values with dot notation, e.g. --set train.epochs=2",
+    )
+{% else %}
+    parser.add_argument("--seed", type=int, default=42, help="Random seed.")
+    parser.add_argument(
+        "--experiment",
+        type=str,
+        default="table1_main",
+        help="Experiment identifier.",
+    )
+{% endif %}
+{% if use_logging %}
+    parser.add_argument(
+        "--log-file",
+        type=str,
+        default=None,
+        help="Optional log file path.",
+    )
+{% endif %}
+    return parser
+
+
+def _resolve_config(args: argparse.Namespace) -> tuple[dict[str, Any], str]:
+{% if use_config %}
+    config_path = args.config
+    if config_path is None:
+        candidate = Path("configs/experiments/table1_main.yaml")
+        if candidate.is_file():
+            config_path = candidate
+    if config_path is not None:
+        return load_config(config_path, overrides=args.overrides), str(config_path)
+    return apply_overrides(DEFAULT_CONFIG, args.overrides), "default"
+{% else %}
+    config = dict(DEFAULT_CONFIG)
+    config["seed"] = args.seed
+    config["experiment"] = args.experiment
+    return config, "default"
+{% endif %}
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run train or eval placeholder pipeline and return process exit code."""
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    config, config_path = _resolve_config(args)
+
+{% if use_logging %}
+    logger = setup_logger(
+        name="{{ package_name }}",
+        level=str(config.get("log_level", "INFO")),
+        log_file=args.log_file,
+    )
+    emit = logger.info
+{% else %}
+    emit = print
+{% endif %}
+    seed = int(config.get("seed", 42))
+    experiment = str(config.get("experiment", "table1_main"))
+    split = args.split if args.split is not None else str(config.get("split", "val"))
+    output_dir: Path = args.output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+{% if use_dl %}
+    seed_status = set_seed(seed)
+    emit(f"Seeded RNG backends: {seed_status}")
+{% endif %}
+
+    if args.mode == "train":
+        epochs = int(config.get("train", {}).get("epochs", 1))
+        emit(
+            f"[train] experiment={experiment} data_dir={args.data_dir} "
+            f"epochs={epochs} seed={seed}"
+        )
+        metrics = {"train_loss": 0.1234}
+{% if use_dl %}
+        ckpt_path, meta_path = save_checkpoint(
+            output_dir / "checkpoint_last.json",
+            model={"status": "placeholder_weights"},
+            optimizer={"lr": config.get("train", {}).get("learning_rate", 0.001)},
+            epoch=epochs,
+            metrics=metrics,
+            config=config,
+            seed=seed,
+            use_torch=False,
+        )
+        emit(f"[train] saved checkpoint to {ckpt_path} and metadata to {meta_path}")
+{% endif %}
+        return 0
+
+    emit(
+        f"[eval] experiment={experiment} split={split} "
+        f"data_dir={args.data_dir} seed={seed}"
+    )
+    eval_path = write_eval_json(
+        output_dir / "eval.json",
+        experiment=experiment,
+        split=split,
+        metrics={"score": 0.0},
+        seed=seed,
+        config_path=config_path,
+    )
+    emit(f"[eval] wrote machine-readable results to {eval_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

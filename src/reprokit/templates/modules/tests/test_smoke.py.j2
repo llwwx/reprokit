@@ -1,0 +1,27 @@
+"""Basic smoke tests for {{ project_name }}."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import {{ package_name }}
+from {{ package_name }}.main import main
+
+
+def test_package_version() -> None:
+    assert isinstance({{ package_name }}.__version__, str)
+    assert {{ package_name }}.__version__
+
+
+{% if is_paper %}
+def test_main_eval_smoke(tmp_path: Path) -> None:
+    output_dir = tmp_path / "outputs"
+    args = ["--mode", "eval", "--output-dir", str(output_dir)]
+    exit_code = main(args)
+    assert exit_code == 0
+    assert (output_dir / "eval.json").is_file()
+{% else %}
+def test_main_smoke() -> None:
+    exit_code = main([])
+    assert exit_code == 0
+{% endif %}

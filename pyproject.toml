@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "reprokit"
+version = "0.2.0"
+description = "Lightweight CLI toolkit to scaffold and audit reproducible Python & research paper repositories."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "llwwx", email = "llwwx@users.noreply.github.com" },
+]
+keywords = [
+    "cli",
+    "scaffold",
+    "template",
+    "reproducibility",
+    "research",
+    "machine-learning",
+    "linter",
+    "python",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "questionary>=2.0.1",
+    "jinja2>=3.1.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pyyaml>=6.0.1",
+    "ruff>=0.6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/llwwx/reprokit"
+Repository = "https://github.com/llwwx/reprokit"
+Issues = "https://github.com/llwwx/reprokit/issues"
+
+[project.scripts]
+reprokit = "reprokit.cli:app"
+
+[tool.hatch.build]
+artifacts = [
+    "src/reprokit/templates/**",
+]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+    "/.pre-commit-hooks.yaml",
+]
+exclude = [
+    "**/__pycache__",
+    "**/*.py[cod]",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reprokit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

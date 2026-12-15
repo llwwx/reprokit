@@ -1,0 +1,55 @@
+"""Random seed helper for reproducible experiments.
+
+Note on reproducibility boundaries:
+Deep learning libraries (including PyTorch) do not guarantee bit-for-bit identical
+outputs across different hardware, drivers, or library versions. The goal of seeding
+is reproducible scientific conclusions within documented metric tolerances.
+"""
+
+from __future__ import annotations
+
+import os
+import random
+from typing import Any
+
+
+def set_seed(seed: int, *, deterministic: bool = False) -> dict[str, Any]:
+    """Seed Python (and optional NumPy / PyTorch) RNGs.
+
+    Returns a dictionary summarizing which RNG backends were seeded.
+    """
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    random.seed(seed)
+
+    status: dict[str, Any] = {
+        "seed": seed,
+        "deterministic": deterministic,
+        "python": True,
+        "numpy": False,
+        "torch": False,
+        "torch_cuda": False,
+    }
+
+    try:
+        import numpy as np  # type: ignore[import-not-found]
+    except ImportError:
+        np = None
+    if np is not None:
+        np.random.seed(seed)
+        status["numpy"] = True
+
+    try:
+        import torch  # type: ignore[import-not-found]
+    except ImportError:
+        torch = None
+    if torch is not None:
+        torch.manual_seed(seed)
+        status["torch"] = True
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+            status["torch_cuda"] = True
+        if deterministic:
+            torch.backends.cudnn.deterministic = True
+            torch.backends.cudnn.benchmark = False
+
+    return status

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Paper Mapping: Evaluation entrypoint (writes machine-readable eval.json)
+# Required Data: ${DATA_DIR:-./data} (see data/README.md)
+# Checkpoint:    ${CHECKPOINT_DIR:-./checkpoints} (optional)
+# Output Path:   ${OUTPUT_DIR:-./outputs}/eval/eval.json
+# Usage:         bash scripts/eval.sh [extra args]
+
+set -euo pipefail
+
+PYTHON_BIN="${PYTHON_BIN:-python}"
+DATA_DIR="${DATA_DIR:-./data}"
+OUTPUT_DIR="${OUTPUT_DIR:-./outputs}/eval"
+{% if use_config %}
+CONFIG_PATH="${CONFIG_PATH:-configs/experiments/table1_main.yaml}"
+
+"${PYTHON_BIN}" -m {{ package_name }}.main \
+  --mode eval \
+  --config "${CONFIG_PATH}" \
+  --data-dir "${DATA_DIR}" \
+  --output-dir "${OUTPUT_DIR}" \
+  "$@"
+{% else %}
+
+"${PYTHON_BIN}" -m {{ package_name }}.main \
+  --mode eval \
+  --data-dir "${DATA_DIR}" \
+  --output-dir "${OUTPUT_DIR}" \
+  "$@"
+{% endif %}

@@ -1,0 +1,72 @@
+# {{ project_name }}
+
+{{ description }}
+
+## Project Structure
+
+```text
+{{ project_slug }}/
+├── pyproject.toml
+{% if use_config %}
+├── configs/
+│   └── default.yaml
+{% endif %}
+├── scripts/
+│   └── run.sh
+├── src/{{ package_name }}/
+│   ├── __init__.py
+│   ├── main.py
+{% if use_config %}
+│   ├── config.py
+{% endif %}
+{% if use_logging %}
+│   ├── logger.py
+{% endif %}
+{% if use_dl %}
+│   ├── seed.py
+│   └── checkpoint.py
+{% endif %}
+{% if use_tests %}
+└── tests/
+{% endif %}
+```
+
+## Installation
+
+Requires Python `>={{ python_version }}`.
+
+```bash
+pip install -e ".[dev]"
+```
+
+## Quick Start
+
+```bash
+{% if use_config %}
+python -m {{ package_name }}.main --config configs/default.yaml --set seed=42
+{% else %}
+python -m {{ package_name }}.main --seed 42
+{% endif %}
+```
+
+Or run the wrapper script (Unix / Git Bash / WSL):
+
+```bash
+bash scripts/run.sh
+```
+{% if use_tests %}
+
+## Testing
+
+```bash
+pytest
+```
+{% endif %}
+
+## License
+
+{% if is_license_tbd %}
+License is currently **TBD**. See [`LICENSE`](LICENSE) before public distribution.
+{% else %}
+Released under the **{{ license_id }}** license. See [`LICENSE`](LICENSE) for details.
+{% endif %}

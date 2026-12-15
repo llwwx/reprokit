@@ -1,0 +1,17 @@
+- id: reprokit-check
+  name: reprokit check
+  description: Run reprokit static reproducibility and repository hygiene checks.
+  entry: reprokit check .
+  language: python
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit, pre-push]
+
+- id: reprokit-check-strict
+  name: reprokit check (strict)
+  description: Run reprokit static reproducibility checks in strict mode (warnings fail).
+  entry: reprokit check . --strict
+  language: python
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit, pre-push]

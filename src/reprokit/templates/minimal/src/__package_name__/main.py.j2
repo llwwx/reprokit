@@ -1,0 +1,115 @@
+"""Minimal command-line entry point for {{ project_name }}."""
+
+from __future__ import annotations
+
+import argparse
+{% if use_config %}
+from pathlib import Path
+{% endif %}
+from typing import Any, Sequence
+{% if use_config %}
+
+from {{ package_name }}.config import load_config
+{% endif %}
+{% if use_logging %}
+from {{ package_name }}.logger import setup_logger
+{% endif %}
+{% if use_dl %}
+from {{ package_name }}.seed import set_seed
+{% endif %}
+
+DEFAULT_CONFIG: dict[str, Any] = {
+    "experiment": "minimal_baseline",
+    "seed": 42,
+    "log_level": "INFO",
+    "run": {
+        "steps": 3,
+        "learning_rate": 0.001,
+    },
+}
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="python -m {{ package_name }}.main",
+        description="{{ description | replace('"', '\\"') }}",
+    )
+{% if use_config %}
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=None,
+        help="Path to YAML config file (defaults to configs/default.yaml if present).",
+    )
+    parser.add_argument(
+        "--set",
+        dest="overrides",
+        action="append",
+        default=[],
+        metavar="KEY=VALUE",
+        help="Override config values using dot notation, e.g. --set run.steps=5",
+    )
+{% else %}
+    parser.add_argument("--seed", type=int, default=42, help="Random seed.")
+{% endif %}
+{% if use_logging %}
+    parser.add_argument(
+        "--log-file",
+        type=str,
+        default=None,
+        help="Optional path to write logs to disk.",
+    )
+{% endif %}
+    return parser
+
+
+def _resolve_config(args: argparse.Namespace) -> dict[str, Any]:
+{% if use_config %}
+    config_path = args.config
+    if config_path is None:
+        candidate = Path("configs/default.yaml")
+        if candidate.is_file():
+            config_path = candidate
+    if config_path is not None:
+        return load_config(config_path, overrides=args.overrides)
+    from {{ package_name }}.config import apply_overrides
+
+    return apply_overrides(DEFAULT_CONFIG, args.overrides)
+{% else %}
+    config = dict(DEFAULT_CONFIG)
+    config["seed"] = args.seed
+    return config
+{% endif %}
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run the minimal workflow and return process exit code."""
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    config = _resolve_config(args)
+
+{% if use_logging %}
+    logger = setup_logger(
+        name="{{ package_name }}",
+        level=str(config.get("log_level", "INFO")),
+        log_file=args.log_file,
+    )
+    emit = logger.info
+{% else %}
+    emit = print
+{% endif %}
+    seed = int(config.get("seed", 42))
+{% if use_dl %}
+    seed_info = set_seed(seed)
+    emit(f"Seeded RNG backends: {seed_info}")
+{% endif %}
+
+    experiment = config.get("experiment", "minimal_baseline")
+    run_cfg = config.get("run", {})
+    steps = int(run_cfg.get("steps", 3))
+    emit(f"Running experiment '{experiment}' (seed={seed}, steps={steps})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

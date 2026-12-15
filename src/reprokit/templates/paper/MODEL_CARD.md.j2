@@ -1,0 +1,32 @@
+# Model Card — {{ paper_title }}
+
+## Model Details
+
+- **Project / Model Name:** {{ project_name }}
+- **Developers:** {{ author_name }}{% if author_email %} ({{ author_email }}){% endif %}
+- **Paper / Venue:** {{ paper_title }} ({{ venue }})
+- **Repository:** {{ repo_url }}
+- **License:** {% if is_license_tbd %}TBD — confirm with advisor/institution prior to release{% else %}{{ license_id }}{% endif %}
+
+## Intended Use
+
+- **Primary intended uses:** Research and reproducibility of experiments reported in *{{ paper_title }}*.
+- **Out-of-scope uses:** Safety-critical deployment or unverified production use without domain-specific validation.
+
+## Training Data
+
+- Document dataset names, versions, splits, and preprocessing steps in [`data/README.md`](data/README.md).
+- Confirm third-party dataset license terms before redistributing raw data, derived splits, or trained weights.
+
+## Evaluation & Metrics
+
+- Primary metrics and expected tolerances are tracked in [`REPRODUCE.md`](REPRODUCE.md) and output in machine-readable `eval.json`.
+- Note hardware/software sensitivity: metrics are expected to reproduce conclusions within documented intervals rather than bit-for-bit across all hardware.
+
+## Limitations & Risks
+
+- Document known failure modes, domain shift limitations, compute requirements, and potential dataset biases before public release.
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff) and [`README.md`](README.md).

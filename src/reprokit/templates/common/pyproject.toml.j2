@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{ project_slug }}"
+version = "0.1.0"
+description = "{{ description | replace('"', '\\"') }}"
+readme = "README.md"
+{% if not is_license_tbd %}
+license = { text = "{{ license_id }}" }
+{% endif %}
+requires-python = ">={{ python_version }}"
+authors = [
+{% if author_email %}
+    { name = "{{ author_name | replace('"', '\\"') }}", email = "{{ author_email | replace('"', '\\"') }}" },
+{% else %}
+    { name = "{{ author_name | replace('"', '\\"') }}" },
+{% endif %}
+]
+dependencies = [
+{% if use_config %}
+    "pyyaml>=6.0",
+{% endif %}
+]
+
+[project.optional-dependencies]
+dev = [
+{% if use_tests %}
+    "pytest>=8.0",
+{% endif %}
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+{% if use_tests %}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+{% endif %}

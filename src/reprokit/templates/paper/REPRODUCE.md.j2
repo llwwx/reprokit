@@ -1,0 +1,94 @@
+# Reproducing Results — {{ paper_title }}
+
+This guide provides the exact environment, data layout, commands, and tolerances needed to reproduce the results reported in **{{ paper_title }}** ({{ venue }}).
+
+> **Reproducibility Scope:** Following standard deep learning best practices (and PyTorch official guidance), bit-for-bit determinism across different GPUs, CUDA drivers, or library versions is not guaranteed. Our reproducibility target is **consistent experimental conclusions within the expected metric intervals below**.
+
+## 1. Reference Hardware & Environment
+
+Record the exact setup used for paper numbers before release:
+
+| Component | Reference Version |
+| :--- | :--- |
+| OS | TBD (e.g., Ubuntu 22.04 LTS) |
+| Python | `>={{ python_version }}` |
+| GPU / Accelerator | TBD (e.g., 1x NVIDIA A100 80GB) |
+| CUDA / cuDNN | TBD (e.g., CUDA 12.1) |
+| Key Dependencies | Record exact `pip freeze` or lockfile |
+
+Install package:
+
+```bash
+pip install -e ".[dev]"
+```
+
+## 2. Data Directory Layout
+
+Set `DATA_DIR` to your local dataset directory (never hardcode absolute paths in scripts):
+
+```bash
+export DATA_DIR=/path/to/datasets
+```
+
+See [`data/README.md`](data/README.md) for download steps, folder layout, and checksum verification.
+
+## 3. Checkpoints
+
+Download released checkpoints into `CHECKPOINT_DIR` (default: `./checkpoints`) and verify SHA256 hashes. See [`checkpoints/README.md`](checkpoints/README.md).
+
+```bash
+export CHECKPOINT_DIR=./checkpoints
+export OUTPUT_DIR=./outputs
+```
+
+## 4. Table-by-Table Reproduction Commands
+
+### Table 1: Main Benchmark
+
+- **Config:** {% if use_config %}`configs/experiments/table1_main.yaml`{% else %}`default` (CLI flags){% endif %}
+- **Script:** `scripts/reproduce_table1.sh`
+- **Cross-platform command:**
+
+```bash
+{% if use_config %}
+python -m {{ package_name }}.main --mode train --config configs/experiments/table1_main.yaml --output-dir "${OUTPUT_DIR:-outputs}/table1"
+python -m {{ package_name }}.main --mode eval --config configs/experiments/table1_main.yaml --output-dir "${OUTPUT_DIR:-outputs}/table1"
+{% else %}
+python -m {{ package_name }}.main --mode train --output-dir "${OUTPUT_DIR:-outputs}/table1"
+python -m {{ package_name }}.main --mode eval --output-dir "${OUTPUT_DIR:-outputs}/table1"
+{% endif %}
+```
+
+Or run the one-shot shell script:
+
+```bash
+bash scripts/reproduce_table1.sh
+```
+
+- **Expected output file:** `${OUTPUT_DIR:-outputs}/table1/eval.json`
+- **Expected metric interval & tolerance:** Replace `TBD` with mean ± std over N seeds (e.g., `84.2 ± 0.3`).
+
+## 5. Evaluation Output Schema (`eval.json`)
+
+Every evaluation run writes a machine-readable `eval.json` containing at minimum:
+
+- `experiment`: experiment identifier
+- `split`: dataset split (e.g., `val`, `test`)
+- `metrics`: dictionary of numeric metrics
+- `seed`: random seed used
+- `config_path`: path to config file (or `"default"` when config module is disabled)
+- `git_commit`: short git commit hash (with `-dirty` suffix if uncommitted changes exist, or `"unknown"`)
+- `timestamp_utc`: ISO-8601 UTC timestamp
+
+## 6. Troubleshooting
+
+- **Missing data path:** Ensure `DATA_DIR` is exported and matches the structure in `data/README.md`.
+- **Small numeric drift:** Verify Python/library versions and check whether results fall within the documented multi-seed tolerance.
+- **Out of memory:** Reduce batch size via `--set` overrides (if config module is enabled) and note the change in your experiment log.
+
+## 7. Pre-Release Compliance & Audit Checklist
+
+- [ ] Confirm license (`{{ license_id }}`) with advisor, co-authors, and institution.
+- [ ] Replace placeholder checkpoint links with verified versioned URLs and checksums.
+- [ ] Update BibTeX and `CITATION.cff` after paper acceptance.
+- [ ] Verify third-party dataset licenses before documenting or hosting any preprocessed artifacts.

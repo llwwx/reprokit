@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Purpose: Run the default minimal workflow for {{ project_name }}.
+# Usage:   bash scripts/run.sh [extra python -m {{ package_name }}.main args]
+# Env:     PYTHON_BIN (default: python){% if use_config %}, CONFIG_PATH (default: configs/default.yaml){% endif %}
+
+set -euo pipefail
+
+PYTHON_BIN="${PYTHON_BIN:-python}"
+{% if use_config %}
+CONFIG_PATH="${CONFIG_PATH:-configs/default.yaml}"
+"${PYTHON_BIN}" -m {{ package_name }}.main --config "${CONFIG_PATH}" "$@"
+{% else %}
+"${PYTHON_BIN}" -m {{ package_name }}.main "$@"
+{% endif %}

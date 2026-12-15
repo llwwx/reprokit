@@ -1,0 +1,14 @@
+# Experiment config mapped to Paper Table 1 (Main Benchmark)
+defaults:
+  - ../default.yaml
+  - ../model/default.yaml
+  - ../data/default.yaml
+  - ../train/default.yaml
+
+experiment: "table1_main"
+paper_table: "Table 1"
+split: "test"
+
+train:
+  epochs: 10
+  learning_rate: 0.0005

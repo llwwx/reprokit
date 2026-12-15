@@ -1,0 +1,55 @@
+"""Tests for YAML config loading, layered defaults, and CLI overrides."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from {{ package_name }}.config import apply_overrides, deep_merge, load_config
+
+
+def test_deep_merge_preserves_inputs() -> None:
+    base = {"a": 1, "nested": {"x": 10, "y": 20}}
+    override = {"nested": {"y": 99, "z": 30}}
+    merged = deep_merge(base, override)
+    assert merged == {"a": 1, "nested": {"x": 10, "y": 99, "z": 30}}
+    assert base["nested"]["y"] == 20
+
+
+def test_apply_overrides_dot_keys() -> None:
+    cfg = {"train": {"lr": 0.001, "epochs": 10}, "seed": 42}
+    updated = apply_overrides(cfg, ["train.lr=0.01", "train.epochs=5", "debug=true"])
+    assert updated["train"]["lr"] == 0.01
+    assert updated["train"]["epochs"] == 5
+    assert updated["debug"] is True
+    assert cfg["train"]["lr"] == 0.001
+
+
+def test_apply_overrides_invalid_expression() -> None:
+    with pytest.raises(ValueError):
+        apply_overrides({}, ["missing_equals_sign"])
+
+
+def test_load_layered_config(tmp_path: Path) -> None:
+    base = tmp_path / "base.yaml"
+    base.write_text("seed: 42\ntrain:\n  epochs: 10\n  lr: 0.001\n", encoding="utf-8")
+    exp = tmp_path / "exp.yaml"
+    exp.write_text("defaults:\n  - base.yaml\ntrain:\n  epochs: 25\n", encoding="utf-8")
+
+    loaded = load_config(exp, overrides=["train.lr=0.005"])
+    assert loaded["seed"] == 42
+    assert loaded["train"]["epochs"] == 25
+    assert loaded["train"]["lr"] == 0.005
+
+
+def test_repo_default_config_loads() -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+{% if is_paper %}
+    cfg = load_config(repo_root / "configs" / "experiments" / "table1_main.yaml")
+    assert "experiment" in cfg
+    assert "seed" in cfg
+{% else %}
+    cfg = load_config(repo_root / "configs" / "default.yaml")
+    assert "seed" in cfg
+{% endif %}

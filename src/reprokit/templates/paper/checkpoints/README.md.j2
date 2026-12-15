@@ -1,0 +1,22 @@
+# Checkpoints Directory (`checkpoints/`)
+
+> **Do not commit model weights or large checkpoint binaries to git.** All files under `checkpoints/` except this `README.md` are ignored by `.gitignore`.
+
+## Released Checkpoints
+
+Replace placeholder entries with verified release links and SHA256 checksums before public release:
+
+| Name | Version | Paper Table | URL | SHA256 |
+| :--- | :--- | :--- | :--- | :--- |
+| `{{ project_slug }}-table1` | `v0.1` | Table 1 (Main) | TBD (replace with real URL) | TBD |
+
+## Checkpoint Metadata Contract
+
+Checkpoints saved via `{{ package_name }}.checkpoint.save_checkpoint` record:
+- `model`, `optimizer`, `epoch`, `metrics`, `config`, `seed`, `git_commit`
+- A companion human-readable `<checkpoint>.meta.json` sidecar for quick inspection without loading tensors.
+
+## Pre-Release Verification
+
+- [ ] Upload weights to an immutable release host (e.g., GitHub Releases, Hugging Face Hub, Zenodo) and record exact version tags and SHA256 hashes.
+- [ ] Confirm weight redistribution complies with both institutional policy and upstream dataset licenses.

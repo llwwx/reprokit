@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software or reproduce results from this paper, please cite it as below."
+type: software
+title: "{{ paper_title | replace('"', '\\"') }}"
+version: "0.1.0"
+repository-code: "{{ repo_url }}"
+{% if not is_license_tbd %}
+license: "{{ license_id }}"
+{% else %}
+# TODO: Set SPDX license identifier after confirming with advisor/institution.
+{% endif %}
+authors:
+  - name: "{{ author_name | replace('"', '\\"') }}"
+{% if author_email %}
+    email: "{{ author_email | replace('"', '\\"') }}"
+{% endif %}
+# TODO: Add preferred-citation (article/conference-paper, venue, DOI, arXiv) once accepted.
+keywords:
+  - reproducibility
+  - research
+  - "{{ project_slug }}"
