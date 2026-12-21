@@ -1,72 +1,51 @@
-<div align="center">
+# reprokit · 科研代码复现工具箱
 
-<h1>reprokit</h1>
+**生成规范科研仓库，一键体检可运行性与复现信息。**
 
-<p><strong>让每个 Python 与机器学习论文代码仓库，稳过开源“前三分钟可信度”检验。</strong></p>
+[![CI](https://github.com/llwwx/reprokit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/reprokit/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-238636)](LICENSE)
 
-<p>
-  <a href="https://github.com/llwwx/reprokit/actions/workflows/ci.yml">
-    <img src="https://github.com/llwwx/reprokit/actions/workflows/ci.yml/badge.svg" alt="CI Status">
-  </a>
-  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT">
-  </a>
-  <a href="https://github.com/astral-sh/ruff">
-    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Code Style: Ruff">
-  </a>
-</p>
+[English](README.md) · **简体中文**
 
-<p>
-  <a href="README.md">English</a> | <strong>简体中文</strong>
-</p>
+不要只发布训练脚本。reprokit 提供独立可用的科研项目脚手架（`init`）和不执行目标代码的静态检查器（`check`），辅助检查依赖、运行入口、指标契约、路径与产物卫生。无需导入 PyTorch 就能检查。
 
-<p>
-  <a href="#quick-start">快速上手</a> •
-  <a href="#why-reprokit">设计动机</a> •
-  <a href="#init">脚手架 (<code>init</code>)</a> •
-  <a href="#check">静态体检 (<code>check</code>)</a> •
-  <a href="#ci">CI 与 Pre-commit</a>
-</p>
+- `minimal`：轻量 Python 项目模板。
+- `paper`：论文发布模板，包含分层配置、实验脚本、复现说明、模型卡及引用文件。
+- `check`：六类静态规则，支持 JSON 与 CI 门禁。
 
-<br>
+<p align="center"><img src="docs/assets/demo-check.svg" width="840" alt="reprokit check terminal demo"></p>
 
-<img src="docs/assets/demo-check.svg" width="840" alt="reprokit check 终端演示">
+## 安装并快速验证
 
-</div>
+~~~bash
+git clone https://github.com/llwwx/reprokit.git
+cd reprokit
+python -m pip install .
+~~~
 
----
+~~~bash
+reprokit init ./my-exp --preset minimal --yes --no-git
+reprokit check ./my-exp
+~~~
 
-<a id="quick-start"></a>
-## ⚡ 30 秒快速上手
+~~~text
+Summary: 0 error(s), 0 warning(s), 0 info    Status: PASS
+No issues detected.
+~~~
+这是真实运行的默认模板静态检查结果；并非论文算法复现认证。需要检查现有仓库时将路径替换成目标目录。
 
-### 安装与一键体检存量仓库
+## 初始化完整论文仓库
 
-无需本地安装，通过 `uvx` 直接从 GitHub 体检当前仓库：
+生成的代码是示例工程，不是论文训练方法。按需求安装模板的依赖并执行演示评估：
 
-```bash
-uvx --from git+https://github.com/llwwx/reprokit reprokit check .
-```
-
-全局安装为独立命令行工具：
-
-```bash
-# 推荐（uv）
-uv tool install git+https://github.com/llwwx/reprokit
-
-# 或使用 pipx
-pipx install git+https://github.com/llwwx/reprokit
-```
-
-### 三行命令初始化并跑通论文级代码仓库
-
-```bash
-reprokit init ./my-paper --preset paper --paper-title "Reproducible ViT" --venue "CVPR 2026" --yes
-cd my-paper && pip install -e ".[dev]"
-python -m my_paper.main --mode eval --output-dir outputs/table1 && pytest
-```
-
----
+~~~bash
+reprokit init ./my-paper --preset paper --paper-title "Reproducible ViT" --yes
+cd my-paper
+python -m pip install -e ".[dev]"
+python -m my_paper.main --mode eval --output-dir outputs/table1
+python -m pytest
+~~~
 
 <a id="why-reprokit"></a>
 ## 🎯 为什么需要 `reprokit`？
@@ -310,6 +289,13 @@ jobs:
 
 ---
 
-## 📄 开源协议
 
-本项目基于 [MIT License](LICENSE) 开源。Copyright (c) 2026 llwwx.
+## 边界与排查
+
+静态通过不能证明实验可复现。真实数据、权重、超参数与评估容差必须由研究者补全。若目标目录非空，先更换路径；只有明确需要覆盖时才用 `--force`，它仍拒绝写到目标之外。
+
+## 贡献
+
+提交失败的最小目录、规则 ID、运行命令与输出。执行 `python -m pip install ".[dev]"` 和 `python -m pytest`。
+
+[提交问题](https://github.com/llwwx/reprokit/issues) · [MIT 许可证](LICENSE)

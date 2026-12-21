@@ -1,72 +1,51 @@
-<div align="center">
+# reprokit
 
-<h1>reprokit</h1>
+**Scaffold research repositories and audit reproducibility before release.**
 
-<p><strong>Pass the first-three-minutes trustworthiness test for every Python &amp; ML research repository.</strong></p>
+[![CI](https://github.com/llwwx/reprokit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/reprokit/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-238636)](LICENSE)
 
-<p>
-  <a href="https://github.com/llwwx/reprokit/actions/workflows/ci.yml">
-    <img src="https://github.com/llwwx/reprokit/actions/workflows/ci.yml/badge.svg" alt="CI Status">
-  </a>
-  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-2ea44f" alt="License: MIT">
-  </a>
-  <a href="https://github.com/astral-sh/ruff">
-    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Code Style: Ruff">
-  </a>
-</p>
+**English** · [简体中文](README.zh-CN.md)
 
-<p>
-  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
-</p>
+Do not release only a training script. reprokit combines a practical repository scaffold (`init`) with a static reproducibility audit (`check`) for dependencies, entry points, evaluation contracts, and artifact hygiene. It does not import PyTorch or execute target code during checks.
 
-<p>
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#why-reprokit">Why reprokit</a> •
-  <a href="#init">Scaffold (<code>init</code>)</a> •
-  <a href="#check">Audit (<code>check</code>)</a> •
-  <a href="#ci">CI &amp; Pre-commit</a>
-</p>
+- `minimal`: lightweight structured Python project.
+- `paper`: publication structure with layered configs, run scripts, reproducibility guide, model card and citation.
+- `check`: six rule families, JSON reports and CI gating.
 
-<br>
+<p align="center"><img src="docs/assets/demo-check.svg" width="840" alt="reprokit check terminal demo"></p>
 
-<img src="docs/assets/demo-check.svg" width="840" alt="reprokit check terminal demo">
+## Install and verify
 
-</div>
+~~~bash
+git clone https://github.com/llwwx/reprokit.git
+cd reprokit
+python -m pip install .
+~~~
 
----
+~~~bash
+reprokit init ./my-exp --preset minimal --yes --no-git
+reprokit check ./my-exp
+~~~
 
-<a id="quick-start"></a>
-## ⚡ 30-Second Quick Start
+~~~text
+Summary: 0 error(s), 0 warning(s), 0 info    Status: PASS
+No issues detected.
+~~~
+Actual audit of the generated default scaffold, not proof of reproducible scientific results. Substitute your existing repository path to audit it.
 
-### Install & Audit an Existing Repository
+## Generate a paper-ready layout
 
-Zero-install instant audit via `uvx` (works directly from GitHub):
+The generated code is a starter scaffold, not a paper algorithm. Install the generated project dependencies and exercise the example entry point:
 
-```bash
-uvx --from git+https://github.com/llwwx/reprokit reprokit check .
-```
-
-Install globally as a standalone CLI tool:
-
-```bash
-# Recommended (uv)
-uv tool install git+https://github.com/llwwx/reprokit
-
-# Or with pipx
-pipx install git+https://github.com/llwwx/reprokit
-```
-
-### Scaffold & Run a Paper Repository in 3 Lines
-
-```bash
-reprokit init ./my-paper --preset paper --paper-title "Reproducible ViT" --venue "CVPR 2026" --yes
-cd my-paper && pip install -e ".[dev]"
-python -m my_paper.main --mode eval --output-dir outputs/table1 && pytest
-```
-
----
+~~~bash
+reprokit init ./my-paper --preset paper --paper-title "Reproducible ViT" --yes
+cd my-paper
+python -m pip install -e ".[dev]"
+python -m my_paper.main --mode eval --output-dir outputs/table1
+python -m pytest
+~~~
 
 <a id="why-reprokit"></a>
 ## 🎯 Why `reprokit`?
@@ -310,6 +289,13 @@ jobs:
 
 ---
 
-## 📄 License
 
-Released under the [MIT License](LICENSE). Copyright (c) 2026 llwwx.
+## Scope & troubleshooting
+
+Static PASS is not proof of scientific reproducibility: researchers must fill in data, model checkpoints, hyperparameters and evaluation tolerances. For a non-empty target choose a new directory; only use `--force` for intended overwrites, and outside-target paths are rejected.
+
+## Contributing
+
+Provide a minimal failing project layout, rule ID, command and output. Install `python -m pip install ".[dev]"` and run `python -m pytest`.
+
+[Report an issue](https://github.com/llwwx/reprokit/issues) · [MIT License](LICENSE)
