@@ -198,3 +198,21 @@ def test_shell_scripts_marked_executable_on_posix(
         "scripts/eval.sh": 0o755,
         "scripts/reproduce_table1.sh": 0o755,
     }
+
+
+def test_force_refuses_outside_target_symlink(tmp_path):
+    target = tmp_path / "target"
+    target.mkdir()
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    victim = outside / "default.yaml"
+    victim.write_text("preserve me", encoding="utf-8")
+    try:
+        (target / "configs").symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip("symlink creation unavailable")
+    ctx = ProjectContext.create(project_name="Existing", preset="minimal", init_git=False)
+    with pytest.raises(ValueError, match="escapes target directory"):
+        render_project(ctx, target, force=True)
+    assert victim.read_text(encoding="utf-8") == "preserve me"
+    assert list(target.iterdir()) == [target / "configs"]

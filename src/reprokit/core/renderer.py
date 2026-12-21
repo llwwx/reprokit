@@ -149,6 +149,15 @@ def render_project(
     manifest = build_manifest(context)
     template_vars = context.to_template_vars()
 
+    # --force authorizes overwriting files in the target, not following a
+    # pre-existing symlink/junction to a different directory. Check every
+    # output before writing anything so a late collision leaves no partial tree.
+    for entry in manifest:
+        output_rel = entry.resolve_output_path(context.package_name)
+        destination = resolved_target.joinpath(*output_rel.split("/"))
+        if not destination.resolve().is_relative_to(resolved_target):
+            raise ValueError(f"Template output escapes target directory: {output_rel}")
+
     resolved_target.mkdir(parents=True, exist_ok=True)
     generated_files: list[str] = []
     overridden_files: list[str] = []
