@@ -35,7 +35,7 @@ No issues detected.
 ~~~
 Actual audit of the generated default scaffold, not proof of reproducible scientific results. Substitute your existing repository path to audit it.
 
-## Generate a paper-ready layout
+## Quick Start: Generate a paper-ready layout
 
 The generated code is a starter scaffold, not a paper algorithm. Install the generated project dependencies and exercise the example entry point:
 
