@@ -1,54 +1,99 @@
-# reprokit · 科研代码复现工具箱
+<div align="center">
 
-**生成规范科研仓库，一键体检可运行性与复现信息。**
+<img src="assets/banner.zh-CN.svg" width="960" alt="reprokit · 新克隆的仓库能让人顺利上手吗？">
 
-[![CI](https://github.com/llwwx/reprokit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/reprokit/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-238636)](LICENSE)
+**为研究代码搭建目录结构，并检查已有仓库缺少哪些复现信息。**
 
-[English](README.md) · **简体中文**
+<img src="assets/badges.zh-CN.svg" height="22" alt="reprokit 0.2.0 · Python · Typer + Rich + Questionary + Jinja2 · Ruff">
 
-不要只发布训练脚本。reprokit 提供独立可用的科研项目脚手架（`init`）和不执行目标代码的静态检查器（`check`），辅助检查依赖、运行入口、指标契约、路径与产物卫生。无需导入 PyTorch 就能检查。
+[English](README.md) · **简体中文** · [CI](https://github.com/llwwx/reprokit/actions/workflows/ci.yml) · [许可](LICENSE)
 
-- `minimal`：轻量 Python 项目模板。
-- `paper`：论文发布模板，包含分层配置、实验脚本、复现说明、模型卡及引用文件。
-- `check`：六类静态规则，支持 JSON 与 CI 门禁。
+[为什么需要 reprokit？](#为什么需要-reprokit) · [安装与快速上手](#安装与快速上手) · [解读结果](#解读结果) · [输入、输出与退出码](#输入输出与退出码) · [发布前验证](#发布前验证)
 
-<p align="center"><img src="docs/assets/demo-check.svg" width="840" alt="reprokit check terminal demo"></p>
+</div>
 
-## 安装并快速验证
+## 为什么需要 reprokit？
 
-~~~bash
+说明文档漏了安装命令、训练脚本依赖本机路径、共享代码包丢了许可证。这些交付问题都值得在请合作者复现实验之前排查。
+
+<p align="center">
+  <img src="assets/concept.zh-CN.svg" width="960" alt="同一份项目模板，有无许可证的两种结果">
+</p>
+
+## 安装与快速上手
+
+```bash
 git clone https://github.com/llwwx/reprokit.git
 cd reprokit
 python -m pip install .
-~~~
+```
 
-~~~bash
+```bash
 reprokit init ./my-exp --preset minimal --yes --no-git
 reprokit check ./my-exp
-~~~
+```
 
-~~~text
+```text
 Summary: 0 error(s), 0 warning(s), 0 info    Status: PASS
 No issues detected.
-~~~
+```
 这是真实运行的默认模板静态检查结果；并非论文算法复现认证。需要检查现有仓库时将路径替换成目标目录。
+
+<p align="center">
+  <img src="assets/demo.zh-CN.svg" width="960" alt="my-exp · 最小模板">
+</p>
+
+第一次严格检查使用刚生成的最小项目。第二次使用缺少根目录 `LICENSE` 的临时副本，结果由 RK102 标出缺失路径。
+
+## 解读结果
+
+检查器选择模板规则，收集问题并按严重程度计数。严格模式会把警告也视为失败。请从待审查仓库根目录运行。静态检查无法证明训练或评估结果一致。
+
+```python
+from pathlib import Path
+
+from reprokit.checker import CheckOptions, run_checks
+
+report = run_checks(Path("."), CheckOptions(strict=True))
+print(report.summary_counts())
+assert report.passed
+```
+
+安装后可将这条命令加入 CI，检查示例是否通过。
+
+```bash
+reprokit check . --strict
+```
+
+## 输入、输出与退出码
+
+| 项目 | 约束 |
+| --- | --- |
+| `init --preset` | 在新目录选择 `minimal` 或 `paper`。可加 `--no-git` 跳过 Git 初始化。 |
+| `check --strict` | 有错误或警告就失败。只有提示时依旧通过。 |
+| `--format json` | 读取 `summary` 和 `results`。每条问题包含规则编号和严重程度。 |
+
+`0` 检查通过 · `1` 检查未通过 · `2` 参数无效或目标不存在。
+
+示例报告中的部分字段
+
+```json
+{"preset": "minimal", "strict": true, "passed": false, "summary": {"error": 1, "warning": 0, "info": 0}}
+```
 
 ## 快速开始：初始化完整论文仓库
 
 生成的代码是示例工程，不是论文训练方法。按需求安装模板的依赖并执行演示评估：
 
-~~~bash
+```bash
 reprokit init ./my-paper --preset paper --paper-title "Reproducible ViT" --yes
 cd my-paper
 python -m pip install -e ".[dev]"
 python -m my_paper.main --mode eval --output-dir outputs/table1
 python -m pytest
-~~~
+```
 
-<a id="why-reprokit"></a>
-## 🎯 为什么需要 `reprokit`？
+## 项目模板与检查范围
 
 论文仓库看起来不够专业，往往不是模型不好，而是审稿人或复现者点开仓库的前三分钟里找不到三件事：**代码怎么跑、论文表格怎么复现、这个仓库可信到什么程度。**
 
@@ -64,6 +109,7 @@ python -m pytest
 ---
 
 <a id="init"></a>
+
 ## 🏗️ `reprokit init` — 双档位项目脚手架
 
 提供 `minimal`（日常实验 / 轻量工程）与 `paper`（顶会 / 期刊开源标准）两套预设，所有可选模块均可独立开关。
@@ -168,6 +214,7 @@ my-paper/
 ---
 
 <a id="check"></a>
+
 ## 🩺 `reprokit check` — 存量仓库静态复现体检
 
 毫秒级扫描存量仓库。在 Git 仓库中原生借助 `git ls-files` 枚举文件，自动跳过海量已忽略的数据集与输出目录，不卡顿、不误报。
@@ -253,6 +300,7 @@ reprokit check . --preset paper --ignore RK502 --ignore RK503 --format json
 ---
 
 <a id="ci"></a>
+
 ## 🤖 GitHub Actions 与 `pre-commit` 集成
 
 ### Pre-commit 钩子
@@ -279,8 +327,8 @@ jobs:
   reprokit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
       - name: Run reprokit check
         run: |
           uvx --from git+https://github.com/llwwx/reprokit@v0.2.0 \
@@ -288,7 +336,6 @@ jobs:
 ```
 
 ---
-
 
 ## 边界与排查
 
@@ -299,3 +346,20 @@ jobs:
 提交失败的最小目录、规则 ID、运行命令与输出。执行 `python -m pip install ".[dev]"` 和 `python -m pytest`。
 
 [提交问题](https://github.com/llwwx/reprokit/issues) · [MIT 许可证](LICENSE)
+
+## 发布前验证
+
+在独立环境中，从干净的仓库根目录运行。完整平台组合见 [CI 配置](.github/workflows/ci.yml)。
+
+```bash
+python -m pip install ".[dev]" build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m pytest -v
+python -m build
+python tools/check_release.py dist
+```
+
+## 开源许可
+
+[MIT](LICENSE)

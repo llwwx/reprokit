@@ -190,9 +190,7 @@ def test_shell_scripts_marked_executable_on_posix(
     target = tmp_path / "posix-scripts"
     render_project(ctx, target)
 
-    chmod_rel = {
-        path.relative_to(target).as_posix(): mode for path, mode in chmod_calls
-    }
+    chmod_rel = {path.relative_to(target).as_posix(): mode for path, mode in chmod_calls}
     assert chmod_rel == {
         "scripts/train.sh": 0o755,
         "scripts/eval.sh": 0o755,

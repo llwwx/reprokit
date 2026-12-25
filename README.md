@@ -1,54 +1,99 @@
-# reprokit
+<div align="center">
 
-**Scaffold research repositories and audit reproducibility before release.**
+<img src="assets/banner.svg" width="960" alt="reprokit · Will a fresh checkout explain how to run?">
 
-[![CI](https://github.com/llwwx/reprokit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/reprokit/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-238636)](LICENSE)
+**Start a research codebase and audit an existing checkout for missing reproducibility details.**
 
-**English** · [简体中文](README.zh-CN.md)
+<img src="assets/badges.svg" height="22" alt="reprokit 0.2.0 · Python · Typer + Rich + Questionary + Jinja2 · Ruff">
 
-Do not release only a training script. reprokit combines a practical repository scaffold (`init`) with a static reproducibility audit (`check`) for dependencies, entry points, evaluation contracts, and artifact hygiene. It does not import PyTorch or execute target code during checks.
+**English** · [简体中文](README.zh-CN.md) · [CI](https://github.com/llwwx/reprokit/actions/workflows/ci.yml) · [License](LICENSE)
 
-- `minimal`: lightweight structured Python project.
-- `paper`: publication structure with layered configs, run scripts, reproducibility guide, model card and citation.
-- `check`: six rule families, JSON reports and CI gating.
+[Why reprokit?](#why-reprokit) · [Installation and quick start](#installation-and-quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
 
-<p align="center"><img src="docs/assets/demo-check.svg" width="840" alt="reprokit check terminal demo"></p>
+</div>
 
-## Install and verify
+## Why reprokit?
 
-~~~bash
+A README omits the install command. A training script assumes a local path. A shared archive loses its license. Catch these handoff problems before asking a collaborator to repeat an experiment.
+
+<p align="center">
+  <img src="assets/concept.svg" width="960" alt="The same scaffold, with and without its license">
+</p>
+
+## Installation and quick start
+
+```bash
 git clone https://github.com/llwwx/reprokit.git
 cd reprokit
 python -m pip install .
-~~~
+```
 
-~~~bash
+```bash
 reprokit init ./my-exp --preset minimal --yes --no-git
 reprokit check ./my-exp
-~~~
+```
 
-~~~text
+```text
 Summary: 0 error(s), 0 warning(s), 0 info    Status: PASS
 No issues detected.
-~~~
+```
 Actual audit of the generated default scaffold, not proof of reproducible scientific results. Substitute your existing repository path to audit it.
+
+<p align="center">
+  <img src="assets/demo.svg" width="960" alt="my-exp · minimal preset">
+</p>
+
+The first strict check targets the fresh minimal scaffold. The second uses a temporary copy with its root `LICENSE` omitted. RK102 reports that missing path.
+
+## Reading the result
+
+The runner selects a preset, gathers findings and counts them by severity. Strict mode treats warnings as failures. Run from the checkout you want to audit. A static pass cannot establish training or evaluation equivalence.
+
+```python
+from pathlib import Path
+
+from reprokit.checker import CheckOptions, run_checks
+
+report = run_checks(Path("."), CheckOptions(strict=True))
+print(report.summary_counts())
+assert report.passed
+```
+
+After installing the package, this command can gate a CI job.
+
+```bash
+reprokit check . --strict
+```
+
+## Input, output and exit codes
+
+| Item | Contract |
+| --- | --- |
+| `init --preset` | Use `minimal` or `paper` in a new project directory. Add `--no-git` to skip Git initialization. |
+| `check --strict` | Fail on errors and warnings. Informational findings alone still pass. |
+| `--format json` | Parse `summary` and `results`. Each finding contains a rule ID and severity. |
+
+`0` audit passed · `1` audit failed · `2` invalid option or missing target.
+
+Selected fields from the example report
+
+```json
+{"preset": "minimal", "strict": true, "passed": false, "summary": {"error": 1, "warning": 0, "info": 0}}
+```
 
 ## Quick Start: Generate a paper-ready layout
 
 The generated code is a starter scaffold, not a paper algorithm. Install the generated project dependencies and exercise the example entry point:
 
-~~~bash
+```bash
 reprokit init ./my-paper --preset paper --paper-title "Reproducible ViT" --yes
 cd my-paper
 python -m pip install -e ".[dev]"
 python -m my_paper.main --mode eval --output-dir outputs/table1
 python -m pytest
-~~~
+```
 
-<a id="why-reprokit"></a>
-## 🎯 Why `reprokit`?
+## Scaffolds and audit scope
 
 When a reviewer or collaborator opens a research repository, credibility is decided in the first three minutes: **Can I run it? Can I map paper tables to commands? Can I trust the results and hygiene?**
 
@@ -64,6 +109,7 @@ When a reviewer or collaborator opens a research repository, credibility is deci
 ---
 
 <a id="init"></a>
+
 ## 🏗️ `reprokit init` — Two-Tier Project Scaffold
 
 Choose between a lightweight engineering baseline (`minimal`) and a conference/journal release layout (`paper`), with every optional module independently toggleable.
@@ -168,6 +214,7 @@ my-paper/
 ---
 
 <a id="check"></a>
+
 ## 🩺 `reprokit check` — Static Reproducibility Audit
 
 Audit any existing repository in sub-second time — accelerated natively by `git ls-files` so ignored gigabyte datasets and output folders are never traversed.
@@ -253,6 +300,7 @@ reprokit check . --preset paper --ignore RK502 --ignore RK503 --format json
 ---
 
 <a id="ci"></a>
+
 ## 🤖 GitHub Actions & `pre-commit`
 
 ### Pre-commit Hook
@@ -279,8 +327,8 @@ jobs:
   reprokit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
       - name: Audit repository with reprokit
         run: |
           uvx --from git+https://github.com/llwwx/reprokit@v0.2.0 \
@@ -288,7 +336,6 @@ jobs:
 ```
 
 ---
-
 
 ## Scope & troubleshooting
 
@@ -299,3 +346,20 @@ Static PASS is not proof of scientific reproducibility: researchers must fill in
 Provide a minimal failing project layout, rule ID, command and output. Install `python -m pip install ".[dev]"` and run `python -m pytest`.
 
 [Report an issue](https://github.com/llwwx/reprokit/issues) · [MIT License](LICENSE)
+
+## Release checks
+
+Run from a fresh checkout in an isolated environment. See the [workflow](.github/workflows/ci.yml) for the full platform matrix.
+
+```bash
+python -m pip install ".[dev]" build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m pytest -v
+python -m build
+python tools/check_release.py dist
+```
+
+## License
+
+[MIT](LICENSE)

@@ -22,9 +22,7 @@ def normalize_preset(preset: str) -> PresetType:
     """Validate and normalize preset name."""
     cleaned = preset.strip().lower()
     if cleaned not in VALID_PRESETS:
-        raise ValueError(
-            f"Unsupported preset '{preset}'. Choose from: {', '.join(VALID_PRESETS)}."
-        )
+        raise ValueError(f"Unsupported preset '{preset}'. Choose from: {', '.join(VALID_PRESETS)}.")
     return cleaned  # type: ignore[return-value]
 
 
@@ -45,9 +43,7 @@ def slugify(name: str) -> str:
         raise ValueError("Project name cannot be empty.")
     slug = re.sub(r"[^a-z0-9]+", "-", raw).strip("-")
     if not slug:
-        raise ValueError(
-            f"Project name '{name}' must contain at least one ASCII letter or digit."
-        )
+        raise ValueError(f"Project name '{name}' must contain at least one ASCII letter or digit.")
     return slug
 
 
@@ -89,9 +85,7 @@ def validate_python_version(version: str) -> str:
         )
     major, minor = int(match.group(1)), int(match.group(2))
     if (major, minor) < (3, 10):
-        raise ValueError(
-            f"Python version '{version}' is not supported; minimum required is 3.10."
-        )
+        raise ValueError(f"Python version '{version}' is not supported; minimum required is 3.10.")
     return f"{major}.{minor}"
 
 
@@ -172,9 +166,7 @@ class ProjectContext:
         resolved_paper_title = (
             paper_title.strip() if paper_title and paper_title.strip() else cleaned_name
         )
-        resolved_venue = (
-            venue.strip() if venue and venue.strip() else "Preprint / Under Review"
-        )
+        resolved_venue = venue.strip() if venue and venue.strip() else "Preprint / Under Review"
         resolved_repo_url = (
             repo_url.strip()
             if repo_url and repo_url.strip()

@@ -124,14 +124,15 @@ class RK403PaperGitignoreResearchDirs:
         lines = [
             line.strip().lstrip("/")
             for line in raw_text.splitlines()
-            if line.strip() and not line.strip().startswith("#") and not line.strip().startswith("!")
+            if line.strip()
+            and not line.strip().startswith("#")
+            and not line.strip().startswith("!")
         ]
 
         missing_dirs: list[str] = []
         for dirname in ("data", "checkpoints", "outputs"):
             covered = any(
-                line in (dirname, f"{dirname}/", f"{dirname}/*")
-                or line.startswith(f"{dirname}/*")
+                line in (dirname, f"{dirname}/", f"{dirname}/*") or line.startswith(f"{dirname}/*")
                 for line in lines
             )
             if not covered:

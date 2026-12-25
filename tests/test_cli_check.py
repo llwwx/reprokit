@@ -112,7 +112,13 @@ def test_init_paper_strict_fails_before_cleanup_and_passes_after_cleanup(tmp_pat
     assert strict_ignored.exit_code == 0, strict_ignored.stdout
 
     # Completing checklists and replacing TBD tokens makes --strict pass with 0 errors and 0 warnings
-    for rel in ("README.md", "REPRODUCE.md", "MODEL_CARD.md", "checkpoints/README.md", "data/README.md"):
+    for rel in (
+        "README.md",
+        "REPRODUCE.md",
+        "MODEL_CARD.md",
+        "checkpoints/README.md",
+        "data/README.md",
+    ):
         doc = target.joinpath(*rel.split("/"))
         text = doc.read_text(encoding="utf-8")
         text = text.replace("- [ ]", "- [x]").replace("TBD", "v1.0-verified")
@@ -184,13 +190,12 @@ def test_text_output_collapses_more_than_5_matches_and_verbose_expands(tmp_path:
     target = tmp_path / "many-hits"
     runner.invoke(app, ["init", str(target), "--preset", "minimal", "--no-git", "--yes"])
 
-    long_sub = target / "src" / "many_hits" / "very_long_nested_module_directory_for_truncation_test"
+    long_sub = (
+        target / "src" / "many_hits" / "very_long_nested_module_directory_for_truncation_test"
+    )
     long_sub.mkdir(parents=True, exist_ok=True)
     bad_file = long_sub / "hardcoded_paths_example.py"
-    lines = [
-        f'PATH_{i} = "' + "/mnt" + f'/d/research/dataset_{i}"'
-        for i in range(1, 9)
-    ]
+    lines = [f'PATH_{i} = "' + "/mnt" + f'/d/research/dataset_{i}"' for i in range(1, 9)]
     bad_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     default_res = runner.invoke(app, ["check", str(target)])
@@ -198,7 +203,10 @@ def test_text_output_collapses_more_than_5_matches_and_verbose_expands(tmp_path:
     assert "(8 matches)" in default_res.stdout
     assert "... and 3 more (use --verbose or --format json to see all)" in default_res.stdout
     # Full path + line number must not be truncated with ellipsis.
-    assert "very_long_nested_module_directory_for_truncation_test/hardcoded_paths_example.py:1" in default_res.stdout
+    assert (
+        "very_long_nested_module_directory_for_truncation_test/hardcoded_paths_example.py:1"
+        in default_res.stdout
+    )
     assert "hardcoded_paths_example.py:8" not in default_res.stdout
 
     verbose_res = runner.invoke(app, ["check", str(target), "--verbose"])

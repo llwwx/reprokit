@@ -97,7 +97,10 @@ def render_summary_panel(context: ProjectContext, target_dir: Path, console: Con
     table.add_row("Project / Slug", f"{context.project_name} ({context.project_slug})")
     table.add_row("Package", context.package_name)
     table.add_row("Python", f">={context.python_version}")
-    table.add_row("Author", f"{context.author_name}" + (f" <{context.author_email}>" if context.author_email else ""))
+    table.add_row(
+        "Author",
+        f"{context.author_name}" + (f" <{context.author_email}>" if context.author_email else ""),
+    )
     table.add_row("License", context.license_id)
     modules = [
         f"logging={'on' if context.use_logging else 'off'}",
@@ -276,9 +279,7 @@ def collect_interactive(
 
     unspecified_keys = [k for k, (_, _, explicit) in module_defaults.items() if explicit is None]
     resolved_modules: dict[str, bool] = {
-        k: explicit
-        for k, (_, _, explicit) in module_defaults.items()
-        if explicit is not None
+        k: explicit for k, (_, _, explicit) in module_defaults.items() if explicit is not None
     }
 
     if unspecified_keys:

@@ -73,7 +73,9 @@ def test_generated_minimal_combinations_run_and_pass_pytest(
     pkg = dirname.replace("-", "_")
 
     main_res = _run_python(project_dir, ["-m", f"{pkg}.main"])
-    assert main_res.returncode == 0, f"main failed:\nSTDOUT:{main_res.stdout}\nSTDERR:{main_res.stderr}"
+    assert main_res.returncode == 0, (
+        f"main failed:\nSTDOUT:{main_res.stdout}\nSTDERR:{main_res.stderr}"
+    )
 
     if expect_tests:
         pytest_res = _run_python(project_dir, ["-m", "pytest"])
@@ -116,7 +118,9 @@ def test_generated_paper_combinations_run_and_pass_pytest(
         project_dir,
         ["-m", f"{pkg}.main", "--mode", "train", "--output-dir", str(out_dir)],
     )
-    assert train_res.returncode == 0, f"train failed:\nSTDOUT:{train_res.stdout}\nSTDERR:{train_res.stderr}"
+    assert train_res.returncode == 0, (
+        f"train failed:\nSTDOUT:{train_res.stdout}\nSTDERR:{train_res.stderr}"
+    )
     if expect_dl:
         assert (out_dir / "checkpoint_last.json").is_file()
         assert (out_dir / "checkpoint_last.meta.json").is_file()
@@ -128,11 +132,21 @@ def test_generated_paper_combinations_run_and_pass_pytest(
         project_dir,
         ["-m", f"{pkg}.main", "--mode", "eval", "--output-dir", str(out_dir)],
     )
-    assert eval_res.returncode == 0, f"eval failed:\nSTDOUT:{eval_res.stdout}\nSTDERR:{eval_res.stderr}"
+    assert eval_res.returncode == 0, (
+        f"eval failed:\nSTDOUT:{eval_res.stdout}\nSTDERR:{eval_res.stderr}"
+    )
     eval_json = out_dir / "eval.json"
     assert eval_json.is_file()
     record = json.loads(eval_json.read_text(encoding="utf-8"))
-    for key in ("experiment", "split", "metrics", "seed", "config_path", "git_commit", "timestamp_utc"):
+    for key in (
+        "experiment",
+        "split",
+        "metrics",
+        "seed",
+        "config_path",
+        "git_commit",
+        "timestamp_utc",
+    ):
         assert key in record
 
     if expect_tests:
@@ -149,9 +163,13 @@ def test_generated_paper_git_commit_clean_and_dirty(tmp_path: Path) -> None:
     project_dir = _generate(tmp_path, "paper-git", ["--preset", "paper"])
     subprocess.run(["git", "init"], cwd=str(project_dir), check=True, capture_output=True)
     subprocess.run(["git", "config", "user.name", "Test User"], cwd=str(project_dir), check=True)
-    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=str(project_dir), check=True)
+    subprocess.run(
+        ["git", "config", "user.email", "test@example.com"], cwd=str(project_dir), check=True
+    )
     subprocess.run(["git", "add", "."], cwd=str(project_dir), check=True)
-    subprocess.run(["git", "commit", "-m", "init"], cwd=str(project_dir), check=True, capture_output=True)
+    subprocess.run(
+        ["git", "commit", "-m", "init"], cwd=str(project_dir), check=True, capture_output=True
+    )
 
     # Clean repo -> commit hash without -dirty
     clean_res = _run_python(
@@ -175,7 +193,9 @@ def test_generated_paper_git_commit_clean_and_dirty(tmp_path: Path) -> None:
 
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="git executable not available")
-def test_generated_paper_gitignore_allows_placeholders_and_ignores_artifacts(tmp_path: Path) -> None:
+def test_generated_paper_gitignore_allows_placeholders_and_ignores_artifacts(
+    tmp_path: Path,
+) -> None:
     project_dir = _generate(tmp_path, "paper-ignore", ["--preset", "paper"])
     subprocess.run(["git", "init"], cwd=str(project_dir), check=True, capture_output=True)
 

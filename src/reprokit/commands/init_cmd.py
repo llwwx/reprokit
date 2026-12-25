@@ -33,9 +33,7 @@ def _resolve_non_interactive(inputs: InitInputs) -> tuple[ProjectContext, Path]:
     git_name, git_email = get_git_user_info()
 
     project_name = (
-        inputs.name
-        if inputs.name is not None
-        else inputs.target_dir.resolve().name  # type: ignore[union-attr]
+        inputs.name if inputs.name is not None else inputs.target_dir.resolve().name  # type: ignore[union-attr]
     )
 
     context = ProjectContext.create(
@@ -157,9 +155,7 @@ def init_command(
     git_enabled: Optional[bool] = typer.Option(
         None, "--git/--no-git", help="Run git init in the generated directory."
     ),
-    paper_title: Optional[str] = typer.Option(
-        None, "--paper-title", help="[paper] Paper title."
-    ),
+    paper_title: Optional[str] = typer.Option(None, "--paper-title", help="[paper] Paper title."),
     venue: Optional[str] = typer.Option(
         None, "--venue", help="[paper] Target venue / year placeholder."
     ),

@@ -304,7 +304,9 @@ def test_rk401_and_rk402_git_accelerated_checks(tmp_path: Path) -> None:
     report = run_checks(repo, CheckOptions(preset="paper"))
     rk401 = [r for r in report.results if r.rule_id == "RK401"]
     rk402 = [r for r in report.results if r.rule_id == "RK402"]
-    assert len(rk401) == 1 and rk401[0].path is not None and rk401[0].path.name == "tracked_model.onnx"
+    assert (
+        len(rk401) == 1 and rk401[0].path is not None and rk401[0].path.name == "tracked_model.onnx"
+    )
     assert len(rk402) == 1 and rk402[0].path is not None and rk402[0].path.name == "stray_model.pt"
     assert not report.passed
 
@@ -317,7 +319,9 @@ def test_rk5xx_whole_word_tbd_and_excludes_issue_templates(tmp_path: Path) -> No
     (issue_dir / "reproduction.md").write_text("- [ ] TBD item\n", encoding="utf-8")
     # Substring like "ATBDX" inside README must NOT trigger whole-word \bTBD\b
     readme = repo / "README.md"
-    readme.write_text(readme.read_text(encoding="utf-8") + "\nIdentifier ATBDX is fine.\n", encoding="utf-8")
+    readme.write_text(
+        readme.read_text(encoding="utf-8") + "\nIdentifier ATBDX is fine.\n", encoding="utf-8"
+    )
 
     clean_report = run_checks(repo, CheckOptions(preset="paper", strict=True))
     assert clean_report.passed, clean_report.results

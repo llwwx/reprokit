@@ -91,9 +91,7 @@ class RK103GitignoreBasics:
         text = read_text_safely(gitignore)
         if text is None:
             return []
-        has_python_rule = any(
-            token in text for token in ("__pycache__", "*.py[cod]", "*.pyc")
-        )
+        has_python_rule = any(token in text for token in ("__pycache__", "*.py[cod]", "*.pyc"))
         if not has_python_rule:
             return [
                 CheckResult(
@@ -179,11 +177,7 @@ class RK106CitationFile:
         text = read_text_safely(cff)
         if text is None:
             return []
-        missing = [
-            key
-            for key in ("cff-version:", "title:", "authors:")
-            if key not in text
-        ]
+        missing = [key for key in ("cff-version:", "title:", "authors:") if key not in text]
         if missing:
             return [
                 CheckResult(
@@ -239,7 +233,9 @@ class RK108LayeredLayout:
                 "configs/ or scripts/ separation."
             )
         else:
-            msg = "Missing both configs/ and scripts/ directories for layered experiment management."
+            msg = (
+                "Missing both configs/ and scripts/ directories for layered experiment management."
+            )
 
         return [
             CheckResult(

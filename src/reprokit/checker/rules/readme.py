@@ -255,7 +255,9 @@ class RK201ReadmeInstall:
 
 class RK202ReadmeQuickStart:
     rule_id = "RK202"
-    description = "README.md should include a Quick Start / Usage / Reproduction section with commands."
+    description = (
+        "README.md should include a Quick Start / Usage / Reproduction section with commands."
+    )
     applies_to = ALL_PRESETS
 
     def run(self, context: CheckContext) -> list[CheckResult]:

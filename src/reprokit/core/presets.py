@@ -51,9 +51,7 @@ def build_manifest(context: ProjectContext) -> list[TemplateEntry]:
             ]
         )
         if context.use_config:
-            entries.append(
-                TemplateEntry("minimal/configs/default.yaml.j2", "configs/default.yaml")
-            )
+            entries.append(TemplateEntry("minimal/configs/default.yaml.j2", "configs/default.yaml"))
     else:
         entries.extend(
             [
@@ -124,38 +122,26 @@ def build_manifest(context: ProjectContext) -> list[TemplateEntry]:
 
     # Optional modules shared by minimal & paper
     if context.use_logging:
-        entries.append(
-            TemplateEntry("modules/logger.py.j2", "src/__package_name__/logger.py")
-        )
+        entries.append(TemplateEntry("modules/logger.py.j2", "src/__package_name__/logger.py"))
     if context.use_config:
-        entries.append(
-            TemplateEntry("modules/config.py.j2", "src/__package_name__/config.py")
-        )
+        entries.append(TemplateEntry("modules/config.py.j2", "src/__package_name__/config.py"))
     if context.use_dl:
         entries.extend(
             [
                 TemplateEntry("modules/seed.py.j2", "src/__package_name__/seed.py"),
-                TemplateEntry(
-                    "modules/checkpoint.py.j2", "src/__package_name__/checkpoint.py"
-                ),
+                TemplateEntry("modules/checkpoint.py.j2", "src/__package_name__/checkpoint.py"),
             ]
         )
 
     if context.use_tests:
         entries.append(TemplateEntry("modules/tests/test_smoke.py.j2", "tests/test_smoke.py"))
         if context.use_config:
-            entries.append(
-                TemplateEntry("modules/tests/test_config.py.j2", "tests/test_config.py")
-            )
+            entries.append(TemplateEntry("modules/tests/test_config.py.j2", "tests/test_config.py"))
         if context.use_logging:
-            entries.append(
-                TemplateEntry("modules/tests/test_logger.py.j2", "tests/test_logger.py")
-            )
+            entries.append(TemplateEntry("modules/tests/test_logger.py.j2", "tests/test_logger.py"))
         if context.use_dl:
             entries.append(TemplateEntry("modules/tests/test_dl.py.j2", "tests/test_dl.py"))
         if context.preset == "paper":
-            entries.append(
-                TemplateEntry("paper/tests/test_eval_io.py.j2", "tests/test_eval_io.py")
-            )
+            entries.append(TemplateEntry("paper/tests/test_eval_io.py.j2", "tests/test_eval_io.py"))
 
     return entries

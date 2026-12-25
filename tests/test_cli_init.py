@@ -75,7 +75,9 @@ def test_init_paper_non_interactive_with_custom_template(tmp_path: Path) -> None
         ],
     )
     assert result.exit_code == 0, result.stdout
-    assert (target / "README.md").read_text(encoding="utf-8") == "# Custom Fast Reproducible Diffusion\n"
+    assert (target / "README.md").read_text(
+        encoding="utf-8"
+    ) == "# Custom Fast Reproducible Diffusion\n"
     assert (target / "REPRODUCE.md").is_file()
     assert (target / "MODEL_CARD.md").is_file()
     assert (target / "CITATION.cff").is_file()

@@ -75,7 +75,12 @@ def has_paper_like_signals(root: Path) -> bool:
                 fence_char = ch
                 fence_len = count
                 continue
-            if in_fence and ch == fence_char and count >= fence_len and stripped.strip() == ch * count:
+            if (
+                in_fence
+                and ch == fence_char
+                and count >= fence_len
+                and stripped.strip() == ch * count
+            ):
                 in_fence = False
                 continue
         if in_fence:
@@ -244,14 +249,8 @@ def walk_pruned_files(
     """Traverse files under ``root`` with aggressive directory pruning and a safety cap."""
     ignores, negations = _load_basic_gitignore_patterns(root) if respect_gitignore else ([], [])
     ignored_top_dirs = {
-        pat[:-2]
-        for pat in ignores
-        if pat.endswith("/*") and "/" not in pat[:-2]
-    } | {
-        pat.rstrip("/")
-        for pat in ignores
-        if pat.endswith("/") and "/" not in pat.rstrip("/")
-    }
+        pat[:-2] for pat in ignores if pat.endswith("/*") and "/" not in pat[:-2]
+    } | {pat.rstrip("/") for pat in ignores if pat.endswith("/") and "/" not in pat.rstrip("/")}
 
     collected: list[Path] = []
     resolved_root = root.resolve()

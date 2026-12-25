@@ -77,7 +77,9 @@ def _render_text_report(report: CheckReport, *, verbose: bool = False) -> None:
     out_console = _make_console(stderr=False)
     counts = report.summary_counts()
     preset_label = (
-        f"{report.preset} (auto)" if report.preset_source == "auto" else f"{report.preset} (explicit)"
+        f"{report.preset} (auto)"
+        if report.preset_source == "auto"
+        else f"{report.preset} (explicit)"
     )
     mode_label = "strict (warnings fail)" if report.strict else "standard"
 
@@ -106,7 +108,9 @@ def _render_text_report(report: CheckReport, *, verbose: bool = False) -> None:
             "for full paper-release checks.[/dim]"
         )
 
-    out_console.print(Panel("\n".join(summary_lines), title="reprokit check", border_style=border_style))
+    out_console.print(
+        Panel("\n".join(summary_lines), title="reprokit check", border_style=border_style)
+    )
 
     if not report.results:
         out_console.print("[green]No issues detected.[/green]")
@@ -122,8 +126,7 @@ def _render_text_report(report: CheckReport, *, verbose: bool = False) -> None:
         desc = RULE_DESCRIPTIONS.get(rule_id, "").rstrip(".")
         noun = "match" if total == 1 else "matches"
         header = (
-            f"[{style}][{label}][/{style}] [bold]{rule_id}[/bold] - "
-            f"{escape(desc)} ({total} {noun})"
+            f"[{style}][{label}][/{style}] [bold]{rule_id}[/bold] - {escape(desc)} ({total} {noun})"
             if desc
             else f"[{style}][{label}][/{style}] [bold]{rule_id}[/bold] ({total} {noun})"
         )

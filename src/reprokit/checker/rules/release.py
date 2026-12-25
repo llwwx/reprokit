@@ -109,7 +109,9 @@ class RK502ReleaseDocsPlaceholders:
 
 class RK503CitationAndRepoPlaceholders:
     rule_id = "RK503"
-    description = "Inform when CITATION.cff or README.md still contains draft venue/repo placeholders."
+    description = (
+        "Inform when CITATION.cff or README.md still contains draft venue/repo placeholders."
+    )
     applies_to = PAPER_ONLY
 
     def run(self, context: CheckContext) -> list[CheckResult]:

@@ -114,9 +114,7 @@ def run_checks(root: Path, options: CheckOptions | None = None) -> CheckReport:
 
     results.sort(key=_sort_key)
     paper_hint = (
-        preset_source == "auto"
-        and preset == "minimal"
-        and has_paper_like_signals(resolved_root)
+        preset_source == "auto" and preset == "minimal" and has_paper_like_signals(resolved_root)
     )
     return CheckReport(
         root=resolved_root,

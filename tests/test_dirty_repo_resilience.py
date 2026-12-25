@@ -30,13 +30,16 @@ def _scaffold_dirty_base(root: Path) -> Path:
 
 def test_gbk_encoded_python_file_triggers_rk301_without_crashing(tmp_path: Path) -> None:
     repo = _scaffold_dirty_base(tmp_path / "gbk_repo")
-    gbk_source = "\n".join(
-        [
-            "# 中文 GBK 注释：历史实验脚本",
-            'DATA_DIR = "' + "D" + ':\\\\实验数据\\\\imagenet"',
-            'LABEL = "训练集"',
-        ]
-    ) + "\n"
+    gbk_source = (
+        "\n".join(
+            [
+                "# 中文 GBK 注释：历史实验脚本",
+                'DATA_DIR = "' + "D" + ':\\\\实验数据\\\\imagenet"',
+                'LABEL = "训练集"',
+            ]
+        )
+        + "\n"
+    )
     (repo / "src" / "dirty" / "legacy_gbk.py").write_bytes(gbk_source.encode("gbk"))
 
     # Also drop a non-UTF-8 / Latin-1 byte soup file to ensure fallback never crashes.

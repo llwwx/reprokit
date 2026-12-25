@@ -170,7 +170,9 @@ def _iter_scannable_notebooks(root: Path) -> list[Path]:
 
 class RK301HardcodedAbsolutePaths:
     rule_id = "RK301"
-    description = "Disallow machine-specific hardcoded absolute paths in code, configs, and scripts."
+    description = (
+        "Disallow machine-specific hardcoded absolute paths in code, configs, and scripts."
+    )
     applies_to = ALL_PRESETS
 
     def run(self, context: CheckContext) -> list[CheckResult]:
