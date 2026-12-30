@@ -1,0 +1,11 @@
+{
+  "experiment": "table1_main",
+  "split": "test",
+  "metrics": {
+    "accuracy": 0.875
+  },
+  "seed": 42,
+  "config_path": "configs/experiments/table1_main.yaml",
+  "git_commit": "unknown",
+  "timestamp_utc": "2026-01-01T00:00:00+00:00"
+}

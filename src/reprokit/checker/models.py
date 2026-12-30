@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 from typing import Any, Literal, Protocol
+
+from reprokit.checker.evaluations import Evaluation, inspect_evaluation
 
 Severity = Literal["info", "warning", "error"]
 PresetMode = Literal["auto", "minimal", "paper"]
@@ -55,6 +58,8 @@ class CheckOptions:
     ignore: frozenset[str] = frozenset()
     max_file_mb: float = 20.0
     eval_json_paths: tuple[Path, ...] = ()
+    require_eval: bool = False
+    required_metrics: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -67,6 +72,14 @@ class CheckContext:
     options: CheckOptions
     is_git_repo: bool
     has_git: bool
+
+    @cached_property
+    def evaluations(self) -> tuple[Evaluation, ...]:
+        """Discover once per run. Both RK6xx rules see the same file contents."""
+        from reprokit.checker.collector import find_eval_json_files
+
+        paths = find_eval_json_files(self.root, self.options.eval_json_paths, max_depth=4)
+        return tuple(inspect_evaluation(path, self.options.required_metrics) for path in paths)
 
 
 @dataclass(frozen=True)

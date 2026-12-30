@@ -12,6 +12,23 @@
 
 </div>
 
+## 一分钟检查论文表格所需的指标
+
+要把测试集准确率写进论文，先确认每份评估文件都记录了该指标。克隆仓库后，在仓库根目录用 Python 3.10 或更新版本运行以下命令。
+
+```bash
+python -m pip install .
+reprokit check . --eval-json examples/evaluation.json --require-metric accuracy --format json
+```
+
+[样例文件](examples/evaluation.json) 中有 `"metrics": {"accuracy": 0.875}`。报告的 `"passed": true` 表示检查通过。样例的 `git_commit` 是 `unknown`，所以仍会有一条 RK602 溯源提示。把命令中的 `accuracy` 改成 `f1` 后，退出码为 `1`，以下是 RK601 的消息原文。
+
+```text
+Missing required metric(s): 'f1'.
+```
+
+这项静态检查不执行训练，也无法核实准确率是否算对。
+
 ## 为什么需要 reprokit？
 
 说明文档漏了安装命令、训练脚本依赖本机路径、共享代码包丢了许可证。这些交付问题都值得在请合作者复现实验之前排查。
@@ -217,7 +234,20 @@ my-paper/
 
 ## 🩺 `reprokit check` — 存量仓库静态复现体检
 
-毫秒级扫描存量仓库。在 Git 仓库中原生借助 `git ls-files` 枚举文件，自动跳过海量已忽略的数据集与输出目录，不卡顿、不误报。
+检查器优先用 `git ls-files` 枚举代码。评估文件单独查找，即使 Git 忽略了 `outputs/` 也会检查。扫描时间取决于目录大小和文件内容。
+
+### 在 CI 中要求评估结果
+
+新建项目可以暂时没有评估文件。准备交付时，`--require-eval` 要求至少一份记录。重复使用 `--require-metric` 会同时启用这一要求，并检查每份文件的所有指定指标。
+
+```bash
+reprokit check . --require-metric accuracy --require-metric f1 --format json
+```
+
+- 自动查找 `outputs/` 根目录和最多四层子目录中的 `eval.json`。可重复添加 `--eval-json PATH`，相对路径以运行命令的目录为准。同一路径只检查一次。
+- `metrics` 的键区分大小写，点号表示字面字符。参数会去除首尾空白并合并重复项。值必须是有限的 JSON 数字，允许 `0`，拒绝布尔值、字符串与 `null`。
+- RK601 始终拒绝重复 JSON 键和非有限数字。文件或指标缺失导致退出码 `1`。显式指定的文件不存在、指标名为空或要求评估却忽略 RK601 时退出码为 `2`。
+- Python API 对应 `CheckOptions(require_eval=True, required_metrics=("accuracy", "f1"))`。命令会检查发现的每份记录，但无法判断是否缺了某个预期的随机种子。
 
 ```bash
 # 自动识别档位（按规则分组，单条规则超过 5 项自动折叠防刷屏）
@@ -275,7 +305,7 @@ reprokit check . --preset paper --ignore RK502 --ignore RK503 --format json
 | `RK501` | all | `WARN` | 提示 `LICENSE` 仍为 `TBD` 占位状态 |
 | `RK502` | `paper` | `WARN` | 提示发布文档中仍有未勾选 `- [ ]` 清单项或整词 `TBD` 占位 |
 | `RK503` | `paper` | `INFO` | 提示 `CITATION.cff` 或 `README.md` 仍含草稿会议/仓库占位 |
-| `RK601` | all | `ERROR` | 对发现的 `eval.json`（`outputs/` 最大深度 4 层或 `--eval-json` 指定）校验 7 项固定契约字段 |
+| `RK601` | all | `ERROR` | 对发现的 `eval.json`（`outputs/` 最大深度 4 层或 `--eval-json` 指定）校验 7 项固定契约字段及按需指定的数值指标 |
 | `RK602` | all | `INFO` | 提示 `eval.json` 的 `git_commit` 为 `"unknown"` 或带 `"-dirty"` 脏工作区标记 |
 
 #### 标准 `eval.json` 机器可读契约（`RK601`）

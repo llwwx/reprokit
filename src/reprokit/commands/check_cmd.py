@@ -199,6 +199,16 @@ def check_command(
         "--eval-json",
         help="Additional eval.json file(s) to validate against RK601/RK602.",
     ),
+    require_eval: bool = typer.Option(
+        False,
+        "--require-eval",
+        help="Fail RK601 when no evaluation file is found.",
+    ),
+    require_metric: Optional[list[str]] = typer.Option(
+        None,
+        "--require-metric",
+        help="Require a finite numeric metric in every evaluation (repeatable, implies --require-eval).",
+    ),
     verbose: bool = typer.Option(
         False,
         "--verbose",
@@ -232,12 +242,14 @@ def check_command(
         ignore=frozenset(ignore or ()),
         max_file_mb=max_file_mb,
         eval_json_paths=tuple(eval_json or ()),
+        require_eval=require_eval,
+        required_metrics=tuple(require_metric or ()),
     )
 
     try:
         report = run_checks(target_dir, options)
     except (FileNotFoundError, ValueError) as exc:
-        err_console.print(f"[bold red]Error:[/bold red] {exc}")
+        err_console.print(f"[bold red]Error:[/bold red] {escape(str(exc))}")
         raise typer.Exit(code=2) from exc
 
     if norm_format == "json":

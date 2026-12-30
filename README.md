@@ -12,6 +12,23 @@
 
 </div>
 
+## Check a result for a paper table in one minute
+
+Before copying test accuracy into a paper, check that every evaluation records it. From the root of this checkout with Python 3.10 or newer, run
+
+```bash
+python -m pip install .
+reprokit check . --eval-json examples/evaluation.json --require-metric accuracy --format json
+```
+
+The [sample record](examples/evaluation.json) contains `"metrics": {"accuracy": 0.875}`. The report includes `"passed": true` and an RK602 provenance note because the sample has `git_commit` set to `unknown`. Change `accuracy` to `f1` to get exit code `1` and this RK601 message.
+
+```text
+Missing required metric(s): 'f1'.
+```
+
+The check reads files without running training. It cannot verify how the accuracy was computed.
+
 ## Why reprokit?
 
 A README omits the install command. A training script assumes a local path. A shared archive loses its license. Catch these handoff problems before asking a collaborator to repeat an experiment.
@@ -217,7 +234,20 @@ my-paper/
 
 ## 🩺 `reprokit check` — Static Reproducibility Audit
 
-Audit any existing repository in sub-second time — accelerated natively by `git ls-files` so ignored gigabyte datasets and output folders are never traversed.
+The checker prefers `git ls-files` for code discovery. It scans evaluations separately, even if Git ignores `outputs/`. Scan time depends on directory size and file contents.
+
+### Require results in CI
+
+New projects can pass without evaluations. For a release, add `--require-eval` to demand at least one record. Repeating `--require-metric` implies this requirement and checks every named metric in **every** evaluation file.
+
+```bash
+reprokit check . --require-metric accuracy --require-metric f1 --format json
+```
+
+- Discovery covers `eval.json` in `outputs/` and up to four directory levels below it. Repeat `--eval-json PATH` to include extra files, relative to the command's working directory. Each resolved path is checked once.
+- Keys directly under `metrics` are case-sensitive. Dots are literal. Metric arguments are trimmed and deduplicated. Finite JSON numbers, including `0`, pass. Booleans, strings and `null` fail.
+- RK601 always rejects duplicate keys and non-finite numbers. Missing evaluations or metrics fail with exit code `1`. A missing explicit file, blank metric name or conflicting `--ignore RK601` gives `2`.
+- In Python, use `CheckOptions(require_eval=True, required_metrics=("accuracy", "f1"))`. The gate checks discovered records. It cannot infer which seeds you intended to run.
 
 ```bash
 # Auto-detect profile (grouped output; collapses >5 hits per rule)
@@ -275,7 +305,7 @@ reprokit check . --preset paper --ignore RK502 --ignore RK503 --format json
 | `RK501` | all | `WARN` | `LICENSE` still contains a `TBD` placeholder |
 | `RK502` | `paper` | `WARN` | Release docs still contain unchecked `- [ ]` checklists or whole-word `TBD` placeholders |
 | `RK503` | `paper` | `INFO` | `CITATION.cff` or `README.md` still contains draft venue/repo placeholders |
-| `RK601` | all | `ERROR` | Discovered `eval.json` (bounded depth 4 under `outputs/` or `--eval-json`) must satisfy the 7-field schema |
+| `RK601` | all | `ERROR` | Discovered `eval.json` (bounded depth 4 under `outputs/` or `--eval-json`) must satisfy the 7-field schema and any requested numeric metrics |
 | `RK602` | all | `INFO` | `eval.json` records `git_commit` as `"unknown"` or ending with `"-dirty"` |
 
 #### Standardized `eval.json` Contract (`RK601`)

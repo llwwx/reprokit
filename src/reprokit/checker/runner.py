@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+from dataclasses import replace
 from pathlib import Path
 from typing import Literal
 
@@ -65,8 +67,8 @@ def run_checks(root: Path, options: CheckOptions | None = None) -> CheckReport:
         raise ValueError(
             f"Unsupported preset '{opts.preset}'. Choose from: {', '.join(VALID_PRESET_MODES)}."
         )
-    if opts.max_file_mb <= 0:
-        raise ValueError("--max-file-mb must be a positive number.")
+    if not math.isfinite(opts.max_file_mb * 1024 * 1024) or opts.max_file_mb <= 0:
+        raise ValueError("--max-file-mb must give a positive, finite size in bytes.")
 
     normalized_ignore = frozenset(rid.strip().upper() for rid in opts.ignore if rid.strip())
     unknown_ids = sorted(normalized_ignore - VALID_RULE_IDS)
@@ -75,6 +77,12 @@ def run_checks(root: Path, options: CheckOptions | None = None) -> CheckReport:
             f"Unknown rule ID(s) in --ignore: {', '.join(unknown_ids)}. "
             f"Valid IDs: {', '.join(sorted(VALID_RULE_IDS))}."
         )
+
+    metrics = tuple(dict.fromkeys(name.strip() for name in opts.required_metrics))
+    if "" in metrics:
+        raise ValueError("--require-metric needs a non-empty metric name.")
+    if (opts.require_eval or metrics) and "RK601" in normalized_ignore:
+        raise ValueError("Cannot ignore RK601 while requiring evaluations or metrics.")
 
     for eval_path in opts.eval_json_paths:
         if not eval_path.is_file():
@@ -93,13 +101,7 @@ def run_checks(root: Path, options: CheckOptions | None = None) -> CheckReport:
         root=resolved_root,
         preset=preset,
         preset_source=preset_source,
-        options=CheckOptions(
-            preset=opts.preset,
-            strict=opts.strict,
-            ignore=normalized_ignore,
-            max_file_mb=opts.max_file_mb,
-            eval_json_paths=opts.eval_json_paths,
-        ),
+        options=replace(opts, ignore=normalized_ignore, required_metrics=metrics),
         is_git_repo=is_git_repository(resolved_root),
         has_git=has_git_executable(),
     )

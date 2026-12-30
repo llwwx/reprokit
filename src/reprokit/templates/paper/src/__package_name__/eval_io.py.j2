@@ -131,10 +131,11 @@ def write_eval_json(
     )
     validate_eval_record(record)
 
+    # Finish serialization before opening the file so invalid metrics cannot erase a prior result.
+    text = json.dumps(record, indent=2, sort_keys=True, allow_nan=False)
     dest = Path(output_path)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with dest.open("w", encoding="utf-8") as fh:
-        json.dump(record, fh, indent=2, sort_keys=True)
+    dest.write_text(text, encoding="utf-8")
     return dest
 
 
