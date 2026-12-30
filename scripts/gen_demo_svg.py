@@ -10,11 +10,11 @@ from __future__ import annotations
 import io
 import tempfile
 from dataclasses import replace
+from html import escape
 from pathlib import Path
 from unittest.mock import patch
 
 from rich.console import Console
-from rich.terminal_theme import DIMMED_MONOKAI
 
 from reprokit.checker import CheckOptions, run_checks
 from reprokit.commands.check_cmd import _render_text_report
@@ -122,6 +122,46 @@ def _build_synthetic_repo(root: Path) -> None:
     (root / "results" / "embeddings_test.h5").write_bytes(b"synthetic-h5-placeholder")
 
 
+def render_svg(lines: list[str]) -> str:
+    """Set the captured audit on a self-contained, high-contrast terminal sheet."""
+    width = max(1096, max(len(line) for line in lines) * 9 + 83)
+    height = 104 + 23 * len(lines)
+    groups = sum(line.startswith(("[ERROR]", "[WARN]", "[INFO]")) for line in lines)
+    caption = f"Paper preset · {groups} rule groups"
+    body = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        '<title id="title">reprokit · audit of a synthetic research project</title>',
+        '<desc id="desc">A local CLI run on the vision-transformer-exp example. Paths are relative.</desc>',
+        f'<rect width="{width}" height="{height}" fill="#142b30" rx="12"/>',
+        f'<path d="M0 56H{width}" stroke="#4a6262"/>',
+        '<g font-family="Consolas, Liberation Mono, DejaVu Sans Mono, monospace" font-size="15" xml:space="preserve" style="white-space:pre">',
+        '<text x="34" y="35" fill="#eef2d6" font-weight="700">reprokit   /   CHECK</text>',
+        f'<text x="{width - 34}" y="35" text-anchor="end" fill="#b6cfc5">{caption}</text>',
+    ]
+    palette = {"[ERROR]": "#ffad84", "[WARN]": "#f6d273", "[INFO]": "#8ce6da"}
+    for i, line in enumerate(lines):
+        if not line:
+            continue
+        y = 88 + 23 * i
+        tag = line.split(maxsplit=1)[0] if line.strip() else ""
+        color = palette.get(tag, "#e1ece7")
+        if tag == "$":
+            color = "#abefd5"
+        elif line.lstrip().startswith("Hint"):
+            color = "#acc6c4"
+        if tag in palette:
+            body.append(f'<path d="M17 {y - 13}v16" stroke="{color}" stroke-width="4"/>')
+        length = 9 * len(line)
+        content = escape(line).replace("  ", "&#160;&#160;")
+        body.append(
+            f'<text x="34" y="{y}" fill="{color}" textLength="{length}" '
+            f'lengthAdjust="spacingAndGlyphs">{content}</text>'
+        )
+    body.extend(["</g>", "</svg>"])
+    return "\n".join(body) + "\n"
+
+
 def main() -> int:
     OUTPUT_SVG.parent.mkdir(parents=True, exist_ok=True)
 
@@ -163,13 +203,10 @@ def main() -> int:
         with patch("reprokit.commands.check_cmd._make_console", return_value=recorder):
             _render_text_report(display_report, verbose=False)
 
-        plain_lines = recorder.export_text(clear=False).splitlines()
-        svg = recorder.export_svg(
-            title="reprokit check ./vision-transformer-exp --preset paper",
-            theme=DIMMED_MONOKAI,
-        )
-        # Ensure clean relative display path inside the panel & lines (no Windows backslashes)
-        svg = svg.replace("vision-transformer-exp\\", "./vision-transformer-exp/")
+        plain_lines = [
+            line.replace("\\", "/") for line in recorder.export_text(clear=False).splitlines()
+        ]
+        svg = render_svg(plain_lines)
         OUTPUT_SVG.write_text(svg, encoding="utf-8", newline="\n")
 
         print(f"Wrote {OUTPUT_SVG} ({len(svg)} bytes, {len(plain_lines)} terminal lines)")

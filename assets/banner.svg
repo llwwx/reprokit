@@ -1,168 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" xml:lang="en" role="img" aria-labelledby="title">
-<title id="title">reprokit · Will a fresh checkout explain how to run?</title>
-<defs>
-<linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
-<stop stop-color="#101d31"/><stop offset="1" stop-color="#0a1221"/>
-</linearGradient>
-<radialGradient id="light" cx="0.75" cy="0.25" r="0.8">
-<stop stop-color="#8acbff" stop-opacity=".13"/><stop offset="1" stop-color="#8acbff" stop-opacity="0"/>
-</radialGradient>
-</defs>
-<rect x="0.5" y="0.5" width="959" height="279" rx="18" fill="url(#base)" stroke="#314257"/>
-<rect x="1" y="1" width="958" height="278" rx="18" fill="url(#light)" stroke="none"/>
-<g opacity=".29">
-<circle cx="464" cy="38" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="55" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="72" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="89" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="106" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="123" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="140" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="157" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="174" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="191" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="208" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="225" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="464" cy="242" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="38" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="55" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="72" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="89" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="106" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="123" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="140" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="157" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="174" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="191" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="208" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="225" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="477" cy="242" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="38" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="55" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="72" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="89" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="106" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="123" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="140" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="157" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="174" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="191" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="208" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="225" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="490" cy="242" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="38" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="55" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="72" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="89" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="106" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="123" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="140" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="157" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="174" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="191" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="208" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="225" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="503" cy="242" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="38" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="55" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="72" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="89" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="106" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="123" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="140" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="157" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="174" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="191" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="208" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="225" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="516" cy="242" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="38" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="55" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="72" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="89" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="106" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="123" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="140" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="157" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="174" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="191" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="208" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="225" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="529" cy="242" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="38" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="55" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="72" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="89" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="106" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="123" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="140" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="157" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="174" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="191" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="208" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="225" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="542" cy="242" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="38" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="55" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="72" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="89" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="106" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="123" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="140" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="157" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="174" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="191" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="208" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="225" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="555" cy="242" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="38" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="55" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="72" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="89" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="106" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="123" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="140" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="157" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="174" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="191" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="208" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="225" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="568" cy="242" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="38" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="55" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="72" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="89" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="106" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="123" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="140" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="157" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="174" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="191" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="208" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="225" r="1.1" fill="#8acbff" stroke="none"/>
-<circle cx="581" cy="242" r="1.1" fill="#8acbff" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" xml:lang="en" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">reprokit</title>
+<desc id="desc">Can the next lab reproduce your setup?</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#f7f1df" stroke="none" stroke-width="1" />
+<rect x="0.00" y="0.00" width="1200.00" height="13.00" rx="0" fill="#133a3c" stroke="none" stroke-width="1" />
+<path d="M60.00 54.00 L60.00 74.00" fill="none" stroke="#a43726" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M71.00 54.00 L71.00 74.00" fill="none" stroke="#e2a344" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M82.00 54.00 L82.00 74.00" fill="none" stroke="#e2a344" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="100.0" y="69.0" fill="#126458" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >RESEARCH SOFTWARE  /  HANDOFF</text>
+<text x="49.0" y="201.0" fill="#133a3c" font-family="Georgia, 'Times New Roman', 'Songti SC', SimSun, 'Noto Serif CJK SC', serif" font-size="121.00" font-weight="700" text-anchor="start" letter-spacing="-5" xml:space="preserve" >reprokit</text>
+<text x="55.0" y="265.0" fill="#133a3c" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="31.02" font-weight="520" text-anchor="start" letter-spacing="0" xml:space="preserve" >Can the next lab reproduce your setup?</text>
+<path d="M57.00 300.00 L624.00 300.00" fill="none" stroke="#c7cbbd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<g transform="translate(945 172) rotate(-9) scale(1)">
+<g transform="translate(21 25) rotate(8) scale(1)">
+<rect x="-153.00" y="-111.00" width="293.00" height="246.00" rx="13" fill="#e2a344" stroke="#133a3c" stroke-width="3" />
+<rect x="-120.00" y="-103.00" width="252.00" height="229.00" rx="6" fill="#fcf9f2" stroke="none" stroke-width="1" />
+<path d="M-139.00 -106.00 L-139.00 130.00" fill="none" stroke="#f7f1df" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
 </g>
-<g transform="translate(38 34) scale(.86)"><path d="M4 5H25V11M4 5V31H24M10 12H18M10 18H16M15 24L20 29 33 14" fill="none" stroke="#8acbff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(12 16) rotate(0) scale(1)">
+<rect x="-153.00" y="-111.00" width="293.00" height="246.00" rx="13" fill="#a43726" stroke="#133a3c" stroke-width="3" />
+<rect x="-120.00" y="-103.00" width="252.00" height="229.00" rx="6" fill="#fcf9f2" stroke="none" stroke-width="1" />
+<path d="M-139.00 -106.00 L-139.00 130.00" fill="none" stroke="#f7f1df" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
 </g>
-<text x="82" y="57" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#8acbff" text-anchor="start" font-weight="650">RESEARCH · STATIC AUDIT</text>
-<text x="36" y="128" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="56" fill="#f5f8ff" text-anchor="start" font-weight="650">reprokit</text>
-<text x="40" y="170" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#aec3db" text-anchor="start" font-weight="400">Will a fresh checkout explain how to run?</text>
-<rect x="40" y="205" width="88" height="35" rx="17" fill="#13243a" stroke="#314257"/>
-<text x="84.0" y="228" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#f5f8ff" text-anchor="middle" font-weight="650">minimal</text>
-<rect x="137" y="205" width="73" height="35" rx="17" fill="#13243a" stroke="#314257"/>
-<text x="173.5" y="228" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#f5f8ff" text-anchor="middle" font-weight="650">paper</text>
-<rect x="219" y="205" width="116" height="35" rx="17" fill="#13243a" stroke="#314257"/>
-<text x="277.0" y="228" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#f5f8ff" text-anchor="middle" font-weight="650">Strict mode</text>
-<rect x="533" y="33" width="392" height="214" rx="14" fill="#0a1425" stroke="#374c64"/>
-<text x="557" y="69" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#f5f8ff" text-anchor="start" font-weight="650">minimal · strict</text>
-<path d="M557 85H901" fill="none" stroke="#314257" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="562" cy="113" r="4" fill="#f5f8ff" stroke="none"/>
-<text x="578" y="118" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#aec3db" text-anchor="start" font-weight="400">Missing path</text>
-<text x="900" y="118" font-family="Consolas, Liberation Mono, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="17" fill="#f5f8ff" text-anchor="end" font-weight="650">LICENSE</text>
-<circle cx="562" cy="158" r="4" fill="#ffad86" stroke="none"/>
-<text x="578" y="163" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#aec3db" text-anchor="start" font-weight="400">Rule</text>
-<text x="900" y="163" font-family="Consolas, Liberation Mono, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="17" fill="#ffad86" text-anchor="end" font-weight="650">RK102</text>
-<circle cx="562" cy="203" r="4" fill="#ffad86" stroke="none"/>
-<text x="578" y="208" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#aec3db" text-anchor="start" font-weight="400">Errors</text>
-<text x="900" y="208" font-family="Consolas, Liberation Mono, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="17" fill="#ffad86" text-anchor="end" font-weight="650">1   FAIL</text>
+<g transform="translate(3 7) rotate(-8) scale(1)">
+<rect x="-153.00" y="-111.00" width="293.00" height="246.00" rx="13" fill="#126458" stroke="#133a3c" stroke-width="3" />
+<rect x="-120.00" y="-103.00" width="252.00" height="229.00" rx="6" fill="#fcf9f2" stroke="none" stroke-width="1" />
+<path d="M-139.00 -106.00 L-139.00 130.00" fill="none" stroke="#f7f1df" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+</g>
+<path d="M-176.00 -91.00 L-144.00 -91.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="-91.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 -72.00 L-144.00 -72.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="-72.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 -53.00 L-144.00 -53.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="-53.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 -34.00 L-144.00 -34.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="-34.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 -15.00 L-144.00 -15.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="-15.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 4.00 L-144.00 4.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="4.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 23.00 L-144.00 23.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="23.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 42.00 L-144.00 42.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="42.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 61.00 L-144.00 61.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="61.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 80.00 L-144.00 80.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="80.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 99.00 L-144.00 99.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="99.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<path d="M-176.00 118.00 L-144.00 118.00" fill="none" stroke="#133a3c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-144.00" cy="118.00" r="3.00" fill="#e2a344" stroke="none" stroke-width="1" />
+<g transform="translate(8 3) rotate(-8) scale(1)">
+<text x="-83.0" y="-62.0" fill="#133a3c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >TABLE  01</text>
+<path d="M-83.00 -46.00 L112.00 -46.00" fill="none" stroke="#126458" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="-83.0" y="-12.0" fill="#133a3c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="570" text-anchor="start" letter-spacing="0" xml:space="preserve" >metric</text>
+<text x="111.0" y="-12.0" fill="#126458" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="660" text-anchor="end" letter-spacing="0" xml:space="preserve" >acc</text>
+<path d="M-83.00 -1.00 L112.00 -1.00" fill="none" stroke="#c7cbbd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="-83.0" y="28.0" fill="#133a3c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="570" text-anchor="start" letter-spacing="0" xml:space="preserve" >score</text>
+<text x="111.0" y="28.0" fill="#126458" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="660" text-anchor="end" letter-spacing="0" xml:space="preserve" >.875</text>
+<path d="M-83.00 39.00 L112.00 39.00" fill="none" stroke="#c7cbbd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="-83.0" y="68.0" fill="#133a3c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="570" text-anchor="start" letter-spacing="0" xml:space="preserve" >commit</text>
+<text x="111.0" y="68.0" fill="#a43726" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="660" text-anchor="end" letter-spacing="0" xml:space="preserve" >?</text>
+<path d="M-83.00 79.00 L112.00 79.00" fill="none" stroke="#c7cbbd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(98 37) rotate(23) scale(1)">
+<rect x="-14.00" y="-104.00" width="28.00" height="175.00" rx="4" fill="#e2a344" stroke="#133a3c" stroke-width="2.5" />
+<path d="M-14 71 L0 109 L14 71Z" fill="#f7f1df" stroke="#133a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-6 94 L0 109 L6 94Z" fill="#133a3c" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="-14.00" y="-105.00" width="28.00" height="18.00" rx="3" fill="#a43726" stroke="#133a3c" stroke-width="2" />
+<path d="M-11.00 -85.00 L11.00 -85.00" fill="none" stroke="#133a3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
 </svg>

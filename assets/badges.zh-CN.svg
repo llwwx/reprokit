@@ -1,28 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="744" height="22" viewBox="0 0 744 22" xml:lang="zh-CN" role="img" aria-labelledby="title">
-<title id="title">reprokit · Python 3.10+ · 运行依赖 Typer + Rich + Questionary + Jinja2 · 版本 0.2.0 · Ruff 0.17.8 · 许可 MIT</title>
-<rect x="0" y="0" width="111" height="22" rx="5" fill="#223045" stroke="none"/>
-<rect x="59" y="0" width="52" height="22" rx="5" fill="#8acbff" stroke="none"/>
-<rect x="59" y="0" width="5" height="22" rx="0" fill="#8acbff" stroke="none"/>
-<text x="29.5" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.4" fill="#f5f8ff" text-anchor="middle" font-weight="650">Python</text>
-<text x="85.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#0a1221" text-anchor="middle" font-weight="650">3.10+</text>
-<rect x="119" y="0" width="325" height="22" rx="5" fill="#223045" stroke="none"/>
-<rect x="189" y="0" width="255" height="22" rx="5" fill="#8acbff" stroke="none"/>
-<rect x="189" y="0" width="5" height="22" rx="0" fill="#8acbff" stroke="none"/>
-<text x="154.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.4" fill="#f5f8ff" text-anchor="middle" font-weight="650">运行依赖</text>
-<text x="316.5" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#0a1221" text-anchor="middle" font-weight="650">Typer + Rich + Questionary + Jinja2</text>
-<rect x="452" y="0" width="93" height="22" rx="5" fill="#223045" stroke="none"/>
-<rect x="496" y="0" width="49" height="22" rx="5" fill="#8acbff" stroke="none"/>
-<rect x="496" y="0" width="5" height="22" rx="0" fill="#8acbff" stroke="none"/>
-<text x="474.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.4" fill="#f5f8ff" text-anchor="middle" font-weight="650">版本</text>
-<text x="520.5" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#0a1221" text-anchor="middle" font-weight="650">0.2.0</text>
-<rect x="553" y="0" width="97" height="22" rx="5" fill="#223045" stroke="none"/>
-<rect x="594" y="0" width="56" height="22" rx="5" fill="#8acbff" stroke="none"/>
-<rect x="594" y="0" width="5" height="22" rx="0" fill="#8acbff" stroke="none"/>
-<text x="573.5" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.4" fill="#f5f8ff" text-anchor="middle" font-weight="650">Ruff</text>
-<text x="622.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#0a1221" text-anchor="middle" font-weight="650">0.17.8</text>
-<rect x="658" y="0" width="86" height="22" rx="5" fill="#223045" stroke="none"/>
-<rect x="702" y="0" width="42" height="22" rx="5" fill="#8acbff" stroke="none"/>
-<rect x="702" y="0" width="5" height="22" rx="0" fill="#8acbff" stroke="none"/>
-<text x="680.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.4" fill="#f5f8ff" text-anchor="middle" font-weight="650">许可</text>
-<text x="723.0" y="15.6" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#0a1221" text-anchor="middle" font-weight="650">MIT</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="665" height="22" xml:lang="zh-CN" viewBox="0 0 816 27" role="img" aria-labelledby="title desc">
+<title id="title">reprokit</title>
+<desc id="desc">Python、依赖、版本、工具与许可</desc>
+<rect x="0.00" y="0.00" width="816.00" height="27.00" rx="0" fill="#f7f1df" stroke="none" stroke-width="1" />
+<text x="77.5" y="19.0" fill="#133a3c" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16.00" font-weight="590" text-anchor="middle" letter-spacing="0" xml:space="preserve" >Python 3.10+</text>
+<path d="M155.00 4.00 L155.00 23.00" fill="none" stroke="#c7cbbd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="322.5" y="19.0" fill="#133a3c" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16.00" font-weight="590" text-anchor="middle" letter-spacing="0" xml:space="preserve" >Typer · Rich · Questionary · Jinja2</text>
+<path d="M490.00 4.00 L490.00 23.00" fill="none" stroke="#c7cbbd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="547.5" y="19.0" fill="#133a3c" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16.00" font-weight="590" text-anchor="middle" letter-spacing="0" xml:space="preserve" >v0.2.0</text>
+<path d="M605.00 4.00 L605.00 23.00" fill="none" stroke="#c7cbbd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="671.0" y="19.0" fill="#133a3c" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16.00" font-weight="590" text-anchor="middle" letter-spacing="0" xml:space="preserve" >Ruff 0.17.8</text>
+<path d="M737.00 4.00 L737.00 23.00" fill="none" stroke="#c7cbbd" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="776.5" y="19.0" fill="#133a3c" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="16.00" font-weight="590" text-anchor="middle" letter-spacing="0" xml:space="preserve" >MIT</text>
 </svg>

@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="960" alt="reprokit · Will a fresh checkout explain how to run?">
-
-**Start a research codebase and audit an existing checkout for missing reproducibility details.**
-
-<img src="assets/badges.svg" height="22" alt="reprokit 0.2.0 · Python · Typer + Rich + Questionary + Jinja2 · Ruff">
-
 **English** · [简体中文](README.zh-CN.md) · [CI](https://github.com/llwwx/reprokit/actions/workflows/ci.yml) · [License](LICENSE)
 
-[Why reprokit?](#why-reprokit) · [Installation and quick start](#installation-and-quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
+<img src="assets/banner.svg" alt="reprokit · Can the next lab reproduce your setup?" width="100%">
+
+**Scaffold a research project or audit a checkout for missing setup steps, machine-specific paths and missing evaluation metrics.**
+
+[One-minute check](#check-a-result-for-a-paper-table-in-one-minute) · [Scaffold](#init) · [Audit](#check) · [Why reprokit?](#why-reprokit) · [Installation and quick start](#installation-and-quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
 
 </div>
 
@@ -27,15 +25,22 @@ The [sample record](examples/evaluation.json) contains `"metrics": {"accuracy": 
 Missing required metric(s): 'f1'.
 ```
 
+<img src="assets/concept.svg" alt="The example records accuracy 0.875. Asking for f1 fails with RK601. Both reports note that the source commit is unknown." width="100%">
+
+> A metric key can be present even when the source revision is unknown. Rerun from a clean commit to improve provenance before publishing the table.
+
 The check reads files without running training. It cannot verify how the accuracy was computed.
+
 
 ## Why reprokit?
 
 A README omits the install command. A training script assumes a local path. A shared archive loses its license. Catch these handoff problems before asking a collaborator to repeat an experiment.
 
-<p align="center">
-  <img src="assets/concept.svg" width="960" alt="The same scaffold, with and without its license">
-</p>
+| Before sharing | Start here |
+| --- | --- |
+| A new project | Use [init](#init) to choose the minimal or paper preset. |
+| An existing experiment | Use [check](#check) to identify the exact rule and path to review. |
+| A paper result | Require the metric used in the table, then read its provenance note. |
 
 ## Installation and quick start
 
@@ -54,13 +59,13 @@ reprokit check ./my-exp
 Summary: 0 error(s), 0 warning(s), 0 info    Status: PASS
 No issues detected.
 ```
-Actual audit of the generated default scaffold, not proof of reproducible scientific results. Substitute your existing repository path to audit it.
+This output comes from the generated minimal project. To check an existing experiment, replace `./my-exp` with its path. A static audit cannot verify the scientific result.
 
-<p align="center">
-  <img src="assets/demo.svg" width="960" alt="my-exp · minimal preset">
-</p>
+<img src="assets/demo.svg" alt="Two strict checks of a minimal scaffold. Omitting LICENSE changes the exit from 0 to 1 and triggers RK102." width="100%">
 
 The first strict check targets the fresh minimal scaffold. The second uses a temporary copy with its root `LICENSE` omitted. RK102 reports that missing path.
+
+See the [full audit of a synthetic paper project](docs/assets/demo-check.svg). It includes setup omissions, local paths and large artifacts. From the checkout, regenerate it with `python scripts/gen_demo_svg.py` after installation.
 
 ## Reading the result
 
@@ -378,6 +383,8 @@ Provide a minimal failing project layout, rule ID, command and output. Install `
 [Report an issue](https://github.com/llwwx/reprokit/issues) · [MIT License](LICENSE)
 
 ## Release checks
+
+<img src="assets/badges.svg" height="22" alt="reprokit 0.2.0 · Python · Typer + Rich + Questionary + Jinja2 · Ruff">
 
 Run from a fresh checkout in an isolated environment. See the [workflow](.github/workflows/ci.yml) for the full platform matrix.
 

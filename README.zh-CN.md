@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" width="960" alt="reprokit · 新克隆的仓库能让人顺利上手吗？">
-
-**为研究代码搭建目录结构，并检查已有仓库缺少哪些复现信息。**
-
-<img src="assets/badges.zh-CN.svg" height="22" alt="reprokit 0.2.0 · Python · Typer + Rich + Questionary + Jinja2 · Ruff">
-
 [English](README.md) · **简体中文** · [CI](https://github.com/llwwx/reprokit/actions/workflows/ci.yml) · [许可](LICENSE)
 
-[为什么需要 reprokit？](#为什么需要-reprokit) · [安装与快速上手](#安装与快速上手) · [解读结果](#解读结果) · [输入、输出与退出码](#输入输出与退出码) · [发布前验证](#发布前验证)
+<img src="assets/banner.zh-CN.svg" alt="reprokit · 合作者能从头搭好环境吗？" width="100%">
+
+**搭建研究项目，或检查已有仓库的安装说明、机器专属路径和评估指标，交付前发现复现缺口。**
+
+[一分钟检查](#一分钟检查论文表格所需的指标) · [搭建项目](#init) · [检查仓库](#check) · [为什么需要 reprokit？](#为什么需要-reprokit) · [安装与快速上手](#安装与快速上手) · [解读结果](#解读结果) · [输入、输出与退出码](#输入输出与退出码) · [发布前验证](#发布前验证)
 
 </div>
 
@@ -27,15 +25,22 @@ reprokit check . --eval-json examples/evaluation.json --require-metric accuracy 
 Missing required metric(s): 'f1'.
 ```
 
+<img src="assets/concept.zh-CN.svg" alt="样例记录了 accuracy 0.875。要求 f1 时触发 RK601，两份报告都提示来源提交未知。" width="100%">
+
+> 指标存在时仍可能缺少版本记录。发布表格前，建议在干净的提交上重跑并保存来源。
+
 这项静态检查不执行训练，也无法核实准确率是否算对。
+
 
 ## 为什么需要 reprokit？
 
 说明文档漏了安装命令、训练脚本依赖本机路径、共享代码包丢了许可证。这些交付问题都值得在请合作者复现实验之前排查。
 
-<p align="center">
-  <img src="assets/concept.zh-CN.svg" width="960" alt="同一份项目模板，有无许可证的两种结果">
-</p>
+| 要交付的内容 | 从这里开始 |
+| --- | --- |
+| 新项目 | 用 [init](#init) 选择最小模板或论文模板。 |
+| 已有实验 | 用 [check](#check) 找出需要复核的规则与路径。 |
+| 论文结果 | 要求评估记录包含表格所用的指标，再核对来源提示。 |
 
 ## 安装与快速上手
 
@@ -56,11 +61,11 @@ No issues detected.
 ```
 这是真实运行的默认模板静态检查结果；并非论文算法复现认证。需要检查现有仓库时将路径替换成目标目录。
 
-<p align="center">
-  <img src="assets/demo.zh-CN.svg" width="960" alt="my-exp · 最小模板">
-</p>
+<img src="assets/demo.zh-CN.svg" alt="两次严格检查对比。去掉最小项目的 LICENSE 后退出码从 0 变为 1，并报告 RK102。" width="100%">
 
 第一次严格检查使用刚生成的最小项目。第二次使用缺少根目录 `LICENSE` 的临时副本，结果由 RK102 标出缺失路径。
+
+[查看示例论文项目的完整检查结果](docs/assets/demo-check.svg)，其中包括缺少的复现说明、本地路径和大文件。安装后，在仓库根目录执行 `python scripts/gen_demo_svg.py` 可重新生成这张图。
 
 ## 解读结果
 
@@ -359,7 +364,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
-      - name: Run reprokit check
+      - name: Audit repository with reprokit
         run: |
           uvx --from git+https://github.com/llwwx/reprokit@v0.2.0 \
             reprokit check . --strict --format json > reprokit-report.json
@@ -378,6 +383,8 @@ jobs:
 [提交问题](https://github.com/llwwx/reprokit/issues) · [MIT 许可证](LICENSE)
 
 ## 发布前验证
+
+<img src="assets/badges.zh-CN.svg" height="22" alt="reprokit 0.2.0 · Python · Typer + Rich + Questionary + Jinja2 · Ruff">
 
 在独立环境中，从干净的仓库根目录运行。完整平台组合见 [CI 配置](.github/workflows/ci.yml)。
 

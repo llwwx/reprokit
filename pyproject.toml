@@ -71,6 +71,8 @@ include = [
     "/README.md",
     "/README.zh-CN.md",
     "/assets",
+    "/docs/assets/demo-check.svg",
+    "/scripts/gen_demo_svg.py",
     "/examples",
     "/CHANGELOG.md",
     "/tools/check_release.py",
